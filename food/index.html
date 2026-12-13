@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Food call list</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f8f8f9,#1e2023);--ink:light-dark(#111214,#ececee);--mute:light-dark(#5b5f66,#a2a6ad);--line:light-dark(#d3d5d9,#2e3136);--acc:#ff4f00;--accink:#140800}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{padding:22px 0 14px;border-bottom:1px solid var(--line)}
+.top h1{margin:0;font-size:34px;line-height:1.05;font-weight:700;letter-spacing:-.01em}
+.top p{margin:6px 0 0;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:26px;line-height:1.1;font-weight:600}
+.stat span{font-size:13px;color:var(--mute)}
+.stat.hot b{color:var(--acc)}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.bar{position:static}}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px}
+.ctrls input,.ctrls select{height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 12px;font-size:16px}
+.ctrls input{flex:1 1 220px}
+.ctrls select{flex:1 1 150px}
+.chip{height:44px;border:1px solid var(--line);background:var(--card);border-radius:22px;padding:0 16px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{margin:10px 0 0;font-size:13px;color:var(--mute)}
+.warn{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:light-dark(#fff1e9,#2a1a12);font-size:14px}
+.warn:empty{display:none}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;padding:16px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.card header{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card h3{margin:0;font-size:18px;line-height:1.25;font-weight:600}
+.meta{margin:0;font-size:14px;color:var(--mute)}
+.meta b{color:var(--ink);font-weight:600}
+.st{flex:none;font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;background:light-dark(#e3e4e7,#2c2f33);white-space:nowrap}
+.s-noans{background:light-dark(#fff1b8,#4a3d0f)}.s-back{background:light-dark(#ffe6d1,#4a2a12)}.s-int{background:light-dark(#dbe7ff,#1d2c4d)}.s-sold{background:light-dark(#d6f2dc,#16391f)}.s-no{background:light-dark(#ffd9d9,#4a1a1a)}
+.call{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:12px;background:var(--acc);color:var(--accink);font-weight:700;font-size:18px;text-decoration:none}
+.call:active{filter:brightness(.92)}
+.call svg{width:22px;height:22px}
+.nophone{margin:0;padding:14px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--mute)}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.acts button,.mini{min-height:44px;border:1px solid var(--line);background:transparent;border-radius:10px;cursor:pointer;font-size:14px;font-weight:500;padding:4px 6px}
+.acts button:disabled{opacity:.45;cursor:default}
+.acts .m{border-color:var(--ink);font-weight:600}
+.log{font-size:14px;margin:0}
+.log:empty{display:none}
+.log .mini{min-height:32px;margin-left:6px;font-size:13px;padding:0 10px}
+.stl{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.stl select{flex:1;height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 10px;font-size:16px;color:var(--ink)}
+.nt{margin:0;font-size:14px;padding:8px 10px;border-radius:10px;background:light-dark(#fff4ec,#26190f)}
+.nt:empty{display:none}
+.ad{margin:0;font-size:14px;color:var(--mute)}
+.ad a{font-weight:600;color:var(--ink);white-space:nowrap}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+.foot{font-size:13px;color:var(--mute);padding:0 0 40px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<h1>Food call list</h1>
+<p>Hispanic and Cuban food spots in Tampa Bay with no website on Google. Tap Call, then log what happened.</p>
+<div class="stats">
+<div class="stat"><b id="st-left">0</b><span>Not called yet</span></div>
+<div class="stat"><b id="st-tries">0</b><span>Calls logged</span></div>
+<div class="stat hot"><b id="st-int">0</b><span>Interested</span></div>
+<div class="stat"><b id="st-sold">0</b><span>Sold</span></div>
+</div>
+</div></header>
+<div class="bar"><div class="wrap">
+<div class="ctrls">
+<input id="q" type="search" placeholder="Search a business, food or area" aria-label="Search">
+<select id="fa" aria-label="Area"><option value="">All areas</option></select>
+<select id="fs" aria-label="Status"><option value="">Any status</option></select>
+<button class="chip" id="fnear" aria-pressed="false">Near me</button>
+<button class="chip" id="fweak" aria-pressed="false">Hide weak leads</button>
+</div>
+<p class="count" id="count"></p>
+<p class="warn" id="warn"></p>
+</div></div>
+<main class="wrap"><div class="list" id="list"></div><p class="empty" id="empty" hidden>No spots match these filters.</p>
+<p class="foot">Names, numbers, ratings and addresses come from Google Maps listings (December 2026). "Near me" means Seffner, Brandon, Valrico, Thonotosassa, Palm River and US-92 east. Your call log saves in this browser on this phone, so use the same browser each time.</p></main>
+<script id="leads" type="application/json">[["Mi Pueblito Bakery & Restaurant","(813) 874-0770","Tampa","Colombian restaurant & bakery",2112,4.6,"Big spot (2,000+ reviews). Web search found only directory and delivery pages","5802 N Armenia Ave, Tampa, FL 33603","ChIJiYJPZ_3DwogRzAf1YcdybQE"],["Restaurante La Hacienda & Bakery","(813) 304-1766","Tampa","Colombian restaurant & bakery",1738,4.4,"Big spot. Web search found only directory and delivery pages","7532 N Armenia Ave, Tampa, FL 33604","ChIJ78v9CVjBwogR_ZopftZwaY8"],["Omi's Bar & Grill Latin American Cuisine","(813) 758-5807","Temple Terrace","Puerto Rican restaurant",1677,4.8,"One directory lists omisgrill.com. Check if it loads before calling","7827 Temple Terrace Hwy, Tampa, FL 33637","ChIJgcBF0hLBwogR9eXbUPai1Ew"],["Ena's Secret Bake","(656) 216-8584","Tampa","Bakery",1237,4.6,"","3412 N Armenia Ave, Tampa, FL 33607","ChIJqVXlbozDwogRn83FzPCN108"],["Mi Bandera","(813) 243-8727","Tampa","Colombian restaurant",1160,4.3,"Web search found only directory pages","7748 W Hillsborough Ave, Tampa, FL 33615","ChIJVbptgvvpwogROflosWvl5_0"],["Pepo's Cafe (Northdale)","(813) 269-7476","Tampa (Northdale)","Cuban restaurant",1082,4.3,"One directory lists peposcafe.com. Check if it loads before calling","3879 Northdale Blvd, Tampa, FL 33624","ChIJB8O9YJ3AwogRF1hpcfbccpg"],["Kims Cuban Sandwich Shop","(813) 643-0036","Seffner","Cuban sandwich shop",879,4.5,"","11911 E Dr Martin Luther King Jr Blvd, Seffner, FL 33584","ChIJ43nnyFDJwogRO259RtpBASo"],["Corona's Coffee Shop and Restaurant","(813) 933-8647","Tampa","Cafe / diner",818,4.8,"","9307 N Nebraska Ave, Tampa, FL 33612","ChIJCfJMzefGwogRAVEGZ-kR9hA"],["Mr. Pepito Venezuelan Food Truck","(813) 419-9381","Tampa","Venezuelan food truck",715,4.6,"","4105 N Florida Ave, Tampa, FL 33603","ChIJVVVhGP3DwogRCCo4928XkvU"],["La Casa Catracha","(813) 512-7924","Tampa","Honduran restaurant",676,4.2,"","8502 N Armenia Ave #1-G, Tampa, FL 33604","ChIJ-RHVpA_DwogRoLTA9i_TYdw"],["Pastelitos Papichys","(813) 205-2531","Tampa","Venezuelan pastelitos",621,4.2,"4 locations, none with a site: Waters Ave (this one), County Line Rd (813) 406-1757, Wesley Chapel (813) 576-9970, 56th St. One owner = bigger job","7011 W Waters Ave, Tampa, FL 33634","ChIJBw3m0r7BwogR2RkoNiY3z6E"],["El Coqui Bakery","(813) 885-4124","Tampa","Latin bakery",608,4.5,"","4350 W Waters Ave Ste 105, Tampa, FL 33614","ChIJoZEcMXXBwogRy0DpS4RqJ9s"],["La Pelotera Latin Food Truck","(813) 500-9996","Tampa","Latin food truck",584,4.2,"","5901 W Linebaugh Ave, Tampa, FL 33624","ChIJk2RZ07fBwogRk65LZnoKfjk"],["La Guantanamera","(813) 324-7288","Seffner","Cuban restaurant",541,4.6,"","1812 S Parsons Ave Unit 102, Seffner, FL 33584","ChIJ0aJAd8vNwogRyM3sP-LcZFs"],["Mi Patria Bakery","(813) 901-5566","Tampa","Latin bakery",496,4.4,"","6714 Hanley Rd, Tampa, FL 33634","ChIJBwJllwDqwogRJTgTxSjtQ_E"],["Cositas Ricas Lutz","(813) 767-2434","Lutz","Colombian restaurant",490,4.5,"","1943 Foggy Ridge Pkwy, Lutz, FL 33559","ChIJ53S4t0a7wogRqnDyJqU9LY8"],["Los Gorditos Food Truck","(813) 531-1283","Tampa","Puerto Rican food truck",480,4.3,"Same truck lot as A'Trevete and Mr Junior. Hit all 3 in one stop","1798 W Hillsborough Ave, Tampa, FL 33603","ChIJeV3sPeHDwogR9GTRKf5feRc"],["Ricky's Cuban Cafe","(813) 374-0238","Tampa (Northdale)","Cuban restaurant",430,4.4,"","5249 Ehrlich Rd, Tampa, FL 33624","ChIJZdGIvHLAwogR5AU4_KcvsxA"],["Leah's Cafe","(813) 663-0073","Tampa","Cuban restaurant",413,4.3,"","6203 E Hillsborough Ave, Tampa, FL 33610","ChIJwTUs2arIwogRgnm9xR22aNs"],["Francis Cafe","(813) 960-9480","Tampa","Cuban restaurant",403,4.6,"","4901 W Linebaugh Ave, Tampa, FL 33624","ChIJzTVI_q7BwogRs7FC5dj0kFc"],["Palm River Cafe & Breakfast All Day","(813) 626-5153","Tampa (Palm River)","Cuban restaurant",403,4.5,"","7754 Palm River Rd, Tampa, FL 33619","ChIJb-jA0JjPwogRFsK0K5U8d0w"],["La Casa Del Pan Con Bistec","(813) 876-7466","Tampa","Cuban restaurant",389,4.6,"","4629 N Lois Ave, Tampa, FL 33614","ChIJzbYjIszDwogRcd_OQV2c_iI"],["Triana Caribbean Cuisine","(813) 574-7078","Tampa","Puerto Rican restaurant",380,4.6,"","4025 W Waters Ave Ste 115-116, Tampa, FL 33614","ChIJ5c1_E9bBwogRpkQF2F6Z0Tg"],["El Paladar Jibaro Bar Restaurant","(813) 657-8384","Valrico","Puerto Rican restaurant & bar",371,4.5,"","122 Pierce Christie Dr, Valrico, FL 33594","ChIJxwXAOADNwogRZQ8F6QHvxVk"],["Mi Carreta Restaurant and Bakery","(813) 333-4156","Lutz","Colombian restaurant & bakery",321,4.1,"","1930 Land O' Lakes Blvd, Lutz, FL 33549","ChIJN6LrKAC7wogRaY7TYAuwaPQ"],["Chuchy's Cafe","(813) 621-0050","Tampa (Palm River)","Cuban restaurant",316,4.5,"","9641 Palm River Rd, Tampa, FL 33619","ChIJ31W3WmvPwogRIZMhkzUkdwQ"],["La Casa Del Jibarito Restaurant","(813) 280-9726","Tampa","Puerto Rican restaurant",306,4.9,"","12225 N Florida Ave, Tampa, FL 33612","ChIJS8D5BonHwogRm2fHwNVeD5A"],["La Cocinita Cubana","(813) 786-1338","Brandon","Cuban restaurant",294,4.8,"","113 Central Dr, Brandon, FL 33510","ChIJSTlratLNwogR94G7jgvrPF4"],["Guanabo Coffee Shop","(813) 871-2469","Tampa","Coffee shop",275,4.7,"","3300 W Columbus Dr, Tampa, FL 33607","ChIJKfAWTb3DwogRQbpHTI1kO9k"],["Cafe Luna","(813) 289-4512","Tampa","Breakfast & lunch",268,4.8,"Already on your Dec 8 list. Not clearly Hispanic","3505 E Frontage Rd Ste 138, Tampa, FL 33607","ChIJEzMoRV_CwogRV-OGwfMvyTE"],["El Trigal Bakery & Restaurant","(813) 644-5737","Tampa","Latin bakery & restaurant",262,4.6,"","2159 W Busch Blvd, Tampa, FL 33612","ChIJa9YnvzHBwogRnBrUGgbdUWI"],["Papi's Cafe","(813) 542-6539","Tampa","Cuban restaurant",229,4.8,"Inside Florida Blue Tower 1, ground floor","2203 N Lois Ave, Tampa, FL 33607","ChIJiQ4lvBzDwogRE8g1wVhn4i0"],["Latin Touch Sandwich Shop","(813) 681-7995","Brandon","Latin sandwich shop",227,4.8,"","736 W Brandon Blvd, Brandon, FL 33511","ChIJm_jW0NPNwogRLPEogGdu8II"],["Los Amigos Grill","(813) 405-8674","Tampa (US-92 east)","Latin restaurant",203,4.5,"","10824 E US-92, Tampa, FL 33610","ChIJQ1VnP0nJwogRjkjFvadjRLs"],["El Paraiso Cafe","(813) 247-3287","Tampa","Cuban restaurant",182,4.5,"","4112 E 7th Ave, Tampa, FL 33605","ChIJexuGv6LFwogRU0YB1-oEBxU"],["Mr Junior Latin Food","","Tampa","Latin food truck",181,4.6,"Same truck lot as Los Gorditos","1798 W Hillsborough Ave, Tampa, FL 33603","ChIJdSBQLsXDwogR_wDmrfNtITg"],["DIOS MIO","(813) 525-5315","Tampa","Latin dessert shop",180,4.6,"","7657 W Hillsborough Ave, Tampa, FL 33615","ChIJw1yfTLHpwogRu1BsELzEaZk"],["Medellín Bakery & Sandwich Shop","(813) 886-7257","Tampa","Colombian bakery",155,4.5,"","7026 W Hillsborough Ave, Tampa, FL 33634","ChIJE-4kDAfCwogRHXO_RYtGHTw"],["Three Brother's Shack","(813) 998-4355","Tampa","Colombian restaurant",116,4.9,"","9212 Anderson Rd, Tampa, FL 33634","ChIJ2cJ-_wXBwogRVaGSzJ0z2vM"],["Emymar Bakery","(813) 402-2896","Tampa","Latin bakery",92,4.2,"","3260 W Hillsborough Ave #10, Tampa, FL 33614","ChIJg-3gruDDwogRRkZrZA1Tx3s"],["Crazy Mama Empanadas","(813) 857-7054","Tampa","Venezuelan empanadas",88,4.6,"","11201 Sheldon Rd, Tampa, FL 33626","ChIJPyylMMjBwogRN_DvTvRpA0c"],["Elizabeth Honduras Food Truck","(813) 498-7618","Tampa","Honduran food truck",87,5.0,"Perfect 5.0","7506 N Armenia Ave, Tampa, FL 33604","ChIJyYy90FnBwogRFgRN1MEM70g"],["La Criolla Authentic Cuban Food","(813) 414-3023","Tampa","Cuban restaurant",85,4.6,"","7214 N Dale Mabry Hwy, Tampa, FL 33614","ChIJT-EjSIzBwogRgoOGfVZPKCA"],["La Barrica Latin Grill","(813) 593-8229","Tampa","Dominican restaurant",84,4.5,"Delivery apps show a 2nd spot on W Busch Blvd","116 W Hillsborough Ave, Tampa, FL 33604","ChIJGWclnhHBwogRUDPdzhs2Zgg"],["Route 787","(939) 630-6246","Land O' Lakes","Puerto Rican restaurant",73,4.9,"Farther out. Puerto Rico (939) number","10509 Land O' Lakes Blvd, Land O' Lakes, FL 34638","ChIJ5d4EES2jwogRsixoxLJo_2w"],["El Patio Tampa","(509) 992-9725","Tampa","Latin food",62,4.3,"","4236 W Waters Ave, Tampa, FL 33614","ChIJNYJp3rjBwogRVS-oP-1uzYE"],["Casino Bakery","(813) 242-0311","Tampa","Bakery",58,4.7,"","2726 N 36th St, Tampa, FL 33605","ChIJQbFq87nFwogRuLDZzk8xL70"],["Rockhill Cafe","(813) 893-4140","Thonotosassa","Cuban restaurant",51,4.8,"","9922 Rockhill Rd, Thonotosassa, FL 33592","ChIJWUIUXhPJwogROpY1tyIY1tQ"],["A lo Cubano","","Tampa","Cuban restaurant",50,5.0,"","2917 W Waters Ave, Tampa, FL 33614","ChIJzcqoaMjBwogRIURVamxJSZU"],["A'Trevete Cuban Food","(813) 470-6325","Tampa","Cuban food stand",48,4.7,"Same truck lot as Los Gorditos","1798 W Hillsborough Ave, Tampa, FL 33603","ChIJw3yBzj_DwogR2T0q9ZXgL78"],["Mis Viejos Empanadas Kitchen","(813) 381-0182","Temple Terrace","Latin empanadas",32,5.0,"","8421 N 56th St, Temple Terrace, FL 33617","ChIJzxPsZoLHwogRpNdEIFfs7RA"],["Silver Ring Cafe Tampa","(813) 284-6960","Tampa","Cuban cafe",30,4.7,"","1727 W Fletcher Ave, Tampa, FL 33612","ChIJJ1puEwDBwogRJn1DFIuEGD8"],["Liset's Cuban Kitchen USA","(786) 216-3023","Tampa (Palm River)","Cuban restaurant",23,4.6,"Miami (786) number","7730 Palm River Rd, Tampa, FL 33619","ChIJj-PbbS7PwogRfo4ZrpDy4l4"],["Grandpa's Pinchos","(813) 476-5482","Tampa","Puerto Rican pinchos",20,5.0,"","5409 W Linebaugh Ave, Tampa, FL 33624","ChIJfzYoPpTDwogR8Hv0qUcN0kI"],["Cuba's Cooking","(813) 842-7559","Tampa","Cuban restaurant",20,4.6,"","3935 W Hillsborough Ave, Tampa, FL 33614","ChIJE8dgLk3BwogRtr-OUC8yTuo"],["Veneno's Burgers","(813) 360-9589","Tampa (US-92 east)","Puerto Rican burgers",17,4.1,"","9912 US-92, Tampa, FL 33610","ChIJrXa5ILvJwogR2R3pjgjLkww"],["El Patron del Mofongo","(813) 836-3709","Brandon","Mexican / Puerto Rican",13,4.2,"","125 N Kings Ave, Brandon, FL 33510","ChIJIaddi1HNwogRG8ICp0M3QbA"],["Cuban Savor On Wheels","(813) 399-0924","Tampa","Cuban food truck",13,5.0,"","1628 S 51st St, Tampa, FL 33619","ChIJ_QHHGhzFwogRP2QLOWm4J30"],["K'ndungo Food Truck","(813) 410-2815","Wesley Chapel","Puerto Rican food truck",5,5.0,"Only 5 reviews","6715 Boyette Rd, Wesley Chapel, FL 33545","ChIJSbo37IGxwogRle-uoLEd8cE"],["Deaverdura","(813) 418-0535","Tampa","Puerto Rican restaurant",53,3.5,"Weak lead: 3.5 stars","20 North Side Villas Dr, Tampa, FL 33613","ChIJcwdpuebHwogRFXFgNTvHr1g"],["El Poblado Arepas & Lounge","(813) 863-7759","Tampa","Arepas",5,2.6,"Weak lead: 2.6 stars, 5 reviews","2096 W Busch Blvd, Tampa, FL 33612","ChIJ_6ZPzl3BwogRcrD0tLVRWY4"],["The Triple Threat Truck","(813) 500-7391","Tampa","Food truck",3,5.0,"Weak lead: 3 reviews, cuisine unclear","4914 E Broadway Ave, Tampa, FL 33605","ChIJj-Ep5kPFwogRe9QdXk3BeOI"],["Cuban Breakfast","(813) 872-8306","Tampa","Cuban breakfast",2,5.0,"Weak lead: 2 reviews, may be inactive","4001 N Habana Ave, Tampa, FL 33607","ChIJDfvPS1zDwogRzSn3eiUm9mc"]]</script>
+<script>
+{
+const NEAR=['Seffner','Brandon','Valrico','Thonotosassa','Tampa (Palm River)','Tampa (US-92 east)'];
+const L=JSON.parse(document.getElementById('leads').textContent).map(([n,p,a,t,rv,rt,no,ad,pid])=>({id:(n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40))+'-'+(p.replace(/\D/g,'').slice(-4)||'x'),n,p,a,t,rv,rt,no,ad,pid,near:NEAR.includes(a),weak:no.indexOf('Weak lead')===0}));
+const ST=['Not called','No answer','Call back','Interested','Not interested','Sold'];
+const SC={'Not called':'','No answer':'s-noans','Call back':'s-back','Interested':'s-int','Not interested':'s-no','Sold':'s-sold'};
+const KEY='rs-food-calls-v1';
+const state={};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=id=>state[id]||{s:'Not called',log:[]};
+const ICON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
+const short=ms=>new Date(ms).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'});
+const mapUrl=l=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(l.n+', '+l.ad)+'&query_place_id='+encodeURIComponent(l.pid);
+function body(l){
+const st=get(l.id);const dg=l.p.replace(/\D/g,'');
+const miss=st.log.filter(x=>x.a==='m'),ans=st.log.filter(x=>x.a==='a');
+return '<header><h3>'+esc(l.n)+'</h3><span class="st '+SC[st.s]+'">'+esc(st.s)+'</span></header>'+
+'<p class="meta">'+esc(l.t)+' · '+esc(l.a)+'</p>'+
+'<p class="meta"><b>'+l.rt.toFixed(1)+' ★</b> · '+l.rv.toLocaleString('en-US')+' Google reviews</p>'+
+(dg?'<a class="call" href="tel:+1'+dg+'">'+ICON+'Call '+esc(l.p)+'</a>':'<p class="nophone">No phone on Google. Stop by in person.</p>')+
+'<div class="acts"><button class="m" data-a="m">No answer</button><button data-a="a">They answered</button><button data-a="c"'+(dg?'':' disabled')+'>Copy number</button></div>'+
+'<p class="log">'+(miss.length?'<b>'+miss.length+' no answer:</b> '+miss.map(x=>esc(short(x.t))).join(', '):'')+(ans.length?(miss.length?' · ':'')+'Answered '+esc(short(ans[ans.length-1].t)):'')+(st.log.length?'<button class="mini" data-a="u">Undo last</button>':'')+'</p>'+
+'<label class="stl">Status<select data-a="s">'+ST.map(s=>'<option'+(s===st.s?' selected':'')+'>'+s+'</option>').join('')+'</select></label>'+
+'<p class="nt">'+esc(l.no)+'</p>'+
+'<p class="ad">'+esc(l.ad)+' · <a href="'+esc(mapUrl(l))+'" target="_blank" rel="noopener">Map</a></p>'}
+const list=$('list');
+list.innerHTML=L.map(l=>'<article class="card" id="c-'+esc(l.id)+'" data-id="'+esc(l.id)+'">'+body(l)+'</article>').join('');
+const byId=Object.fromEntries(L.map(l=>[l.id,l]));
+function paint(id){const el=document.getElementById('c-'+id);if(el)el.innerHTML=body(byId[id])}
+const areas=[...new Set(L.map(l=>l.a))].sort();
+$('fa').innerHTML+=areas.map(a=>'<option>'+esc(a)+'</option>').join('');
+$('fs').innerHTML+=ST.map(s=>'<option>'+s+'</option>').join('');
+const on=id=>$(id).getAttribute('aria-pressed')==='true';
+function filter(){const t=$('q').value.trim().toLowerCase(),a=$('fa').value,s=$('fs').value,nr=on('fnear'),wk=on('fweak');let c=0;
+for(const l of L){const ok=(!t||(l.n+' '+l.t+' '+l.a+' '+l.ad).toLowerCase().includes(t))&&(!a||l.a===a)&&(!s||get(l.id).s===s)&&(!nr||l.near)&&(!wk||!l.weak);document.getElementById('c-'+l.id).style.display=ok?'':'none';if(ok)c++}
+$('count').textContent='Showing '+c+' of '+L.length;$('empty').hidden=c>0}
+function stats(){let left=0,tries=0,int=0,sold=0;for(const l of L){const st=get(l.id);if(st.s==='Not called')left++;tries+=st.log.length;if(st.s==='Interested')int++;if(st.s==='Sold')sold++}
+$('st-left').textContent=left;$('st-tries').textContent=tries;$('st-int').textContent=int;$('st-sold').textContent=sold}
+function save(){stats();filter();try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){$('warn').textContent='This browser is not saving your taps. Turn off private browsing to keep them.'}}
+function act(id,a,val){const st=get(id);const s={s:st.s,log:st.log.slice()};
+if(a==='m'){s.log.push({t:Date.now(),a:'m'});if(s.s==='Not called')s.s='No answer'}
+else if(a==='a'){s.log.push({t:Date.now(),a:'a'});if(s.s==='Not called'||s.s==='No answer')s.s='Call back'}
+else if(a==='u'){s.log.pop();if(!s.log.length&&(s.s==='No answer'||s.s==='Call back'))s.s='Not called'}
+else if(a==='s'){s.s=val}
+state[id]=s;paint(id);save()}
+function copy(txt,btn){const old=btn.textContent;const done=ok=>{btn.textContent=ok?'Copied':'Copy failed';setTimeout(()=>{btn.textContent=old},1500)};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>done(true),()=>done(false));else done(false)}
+list.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=b.closest('.card').dataset.id;const a=b.dataset.a;
+if(a==='c')return copy(byId[id].p,b);act(id,a)});
+list.addEventListener('change',e=>{const s=e.target.closest('select[data-a=s]');if(s)act(s.closest('.card').dataset.id,'s',s.value)});
+$('q').addEventListener('input',filter);$('fa').addEventListener('change',filter);$('fs').addEventListener('change',filter);
+for(const id of ['fnear','fweak'])$(id).addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',on(id)?'false':'true');filter()});
+try{const raw=JSON.parse(localStorage.getItem(KEY)||'{}');for(const id in raw){const d=raw[id];if(byId[id]&&d)state[id]={s:ST.includes(d.s)?d.s:'Not called',log:Array.isArray(d.log)?d.log.filter(x=>x&&typeof x.t==='number'&&(x.a==='m'||x.a==='a')):[]}}}catch(e){}
+for(const l of L)paint(l.id);
+stats();filter();
+}
+</script>
+</body>
+</html>
