@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI agent dialer</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f8f8f9,#1e2023);--ink:light-dark(#111214,#ececee);--mute:light-dark(#5b5f66,#a2a6ad);--line:light-dark(#d3d5d9,#2e3136);--acc:#ff4f00;--accink:#140800}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding:22px 0 14px;border-bottom:1px solid var(--line)}
+.top h1{margin:0;font-size:34px;line-height:1.05;font-weight:700;letter-spacing:-.01em}
+.top p{margin:6px 0 0;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:26px;line-height:1.1;font-weight:600}
+.stat span{font-size:13px;color:var(--mute)}
+.stat.hot b{color:var(--acc)}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px}
+.ctrls input,.ctrls select{height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 12px;font-size:16px}
+.ctrls input{flex:1 1 220px}
+.ctrls select{flex:1 1 150px}
+.chip{height:44px;border:1px solid var(--line);background:var(--card);border-radius:22px;padding:0 16px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{margin:10px 0 0;font-size:13px;color:var(--mute)}
+.note-bar{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:light-dark(#fff1e9,#2a1a12);font-size:14px}
+.note-bar:empty{display:none}
+@media(max-width:600px){.bar{position:static}}
+</style>
+<header class="top"><div class="wrap">
+<h1>Call list</h1>
+<p>119 Tampa Bay shops. Tap Call, then log what happened.</p>
+<div class="stats">
+<div class="stat"><b id="st-left">119</b><span>Not called yet</span></div>
+<div class="stat hot"><b id="st-miss">0</b><span>Missed calls logged</span></div>
+<div class="stat"><b id="st-demo">0</b><span>Demos booked</span></div>
+<div class="stat"><b id="st-sold">0</b><span>Sold</span></div>
+</div>
+</div></header>
+<div class="bar"><div class="wrap">
+<div class="ctrls">
+<input id="q" type="search" placeholder="Search a business or city" aria-label="Search">
+<select id="fn" aria-label="Trade"><option value="">All trades</option></select>
+<select id="fs" aria-label="Status"><option value="">Any status</option></select>
+<button class="chip" id="fnow" aria-pressed="false">Best to test now</button>
+<button class="chip" id="fhi" aria-pressed="false">High priority</button>
+</div>
+<p class="count" id="count"></p>
+<p class="note-bar" id="nb">Loading your call log…</p>
+</div></div>
+<style>
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;padding:16px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.card header{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card h3{margin:0;font-size:18px;line-height:1.25;font-weight:600}
+.meta,.hrs{margin:0;font-size:14px;color:var(--mute)}
+.now{font-weight:600;color:var(--ink)}
+.now.closed{color:var(--acc)}
+.st{flex:none;font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;background:light-dark(#e3e4e7,#2c2f33);white-space:nowrap}
+.s-testing{background:light-dark(#dbe7ff,#1d2c4d)}.s-answered{background:light-dark(#ffe6d1,#4a2a12)}.s-pitched{background:light-dark(#eadfff,#33244f)}.s-demo{background:light-dark(#fff1b8,#4a3d0f)}.s-sold{background:light-dark(#d6f2dc,#16391f)}.s-no{background:light-dark(#ffd9d9,#4a1a1a)}
+.call{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:12px;background:var(--acc);color:var(--accink);font-weight:700;font-size:18px;text-decoration:none}
+.call:active{filter:brightness(.92)}
+.call svg{width:22px;height:22px}
+.nophone{margin:0;padding:14px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--mute)}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.acts button,.mini{min-height:44px;border:1px solid var(--line);background:transparent;border-radius:10px;cursor:pointer;font-size:14px;font-weight:500;padding:4px 6px}
+.acts button:disabled{opacity:.45;cursor:default}
+.acts .m{border-color:var(--ink);font-weight:600}
+.log{font-size:14px;margin:0}
+.log:empty,.pitch:empty{display:none}
+.log .mini{min-height:32px;margin-left:6px;font-size:13px;padding:0 10px}
+.pitch{font-size:14px;background:light-dark(#fff4ec,#26190f);border-radius:10px;padding:10px 12px;margin:0}
+.pitch q{display:block;margin-bottom:6px}
+.stl{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.stl select{flex:1;height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 10px;font-size:16px;color:var(--ink)}
+.nt{margin:0;font-size:13px;color:var(--mute)}
+.nt:empty{display:none}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+.foot{font-size:13px;color:var(--mute);padding:0 0 40px}
+</style>
+<main class="wrap"><div class="list" id="list"></div><p class="empty" id="empty" hidden>No shops match these filters.</p>
+<p class="foot">Business names, numbers and hours come from Google Maps listings. Your call log saves in this browser on this phone. Use the same browser each time.</p></main>
+<script id="leads" type="application/json">{"k":["Water damage","AC repair","Plumbing","Garage door","Locksmith","Towing","Mobile tire / roadside","Mobile mechanic","Septic","Electrician","Roofing","Tree service","Appliance repair","Pool repair","Junk removal","Dumpster rental","Bail bonds"],"r":[["AV GROUP RESTORATION",0,"813-462-1378","Riverview",0,"",0],["Certified Mold & Water Damage Restoration Of Tampa",0,"813-761-4171","Tampa",0,"",0],["DMA Services Corporation",0,"813-683-0542","Brandon",0,"",0],["Environmental Protective Solutions, Inc.",0,"813-438-5937","Brandon",0,"",[[480,990],[480,990],[480,990],[480,990],[480,990],null,null]],["TampaBayMold.net",0,"813-358-4766","Tampa",0,"",[[540,1020],[540,1020],[540,1020],[540,1020],[540,1020],null,null]],["Tidal Restoration",0,"813-510-6137","Tampa",0,"Also on the first list",0],["Big Wave Restoration",0,"813-244-9283","Tampa",1,"",0],["Florida's Elite Restoration",0,"727-807-1005","Tampa",1,"",0],["A Team Air conditioning & HVAC Repair",1,"813-544-2941","Plant City",0,"",0],["A&V Cool Air and Refrigeration",1,"813-439-8065","Tampa",0,"Same suite as Lombard Air. May be one owner, so ask.",0],["AC REPAIR BY AGH TAMPA",1,"656-400-3402","Tampa",0,"",0],["Air Conditioning Pros (JM Hays)",1,"","Seffner",0,"Also on the first list; no phone listed, stop by; owner Jim returns voicemails next morning",[[0,1440],[0,1440],[0,1440],[0,1440],[0,1440],[0,1440],null]],["Climate Care Heating and Cooling",1,"813-861-5569","Brandon",0,"",0],["Cool Yeah Air Conditioning and Heating",1,"813-643-1028","Seffner",0,"Also on the first list; father-son shop",[[480,1320],[480,1320],[480,1320],[480,1320],[480,1320],[540,1320],null]],["Dynamic Heating & Cooling, Inc.",1,"813-928-3646","Lutz",0,"",[[480,1020],[480,1020],[480,1020],[480,1020],[480,1020],null,null]],["J&N HEATING & COOLING L.L.C",1,"813-550-4747","Riverview",0,"",0],["Lombard Air Conditioning LLC",1,"813-593-8128","Tampa",0,"Same suite as A&V Cool Air. May be one owner, so ask.",0],["MP + Air Conditioning",1,"305-798-0364","Brandon",0,"",0],["Polar Bay AC INC",1,"813-310-5790","Lutz",0,"",0],["Rick's Complete Air Conditioning Inc.",1,"813-758-8843","Plant City",0,"",0],["Sims AC Sales & Service",1,"813-510-5112","Temple Terrace",0,"",0],["Superior Air Conditioning & Refrigeration",1,"813-961-8631","Tampa",0,"",[[420,1380],[420,1380],[420,1380],[420,1380],[420,1380],[420,1380],[420,1380]]],["T & W Air Conditioning, Inc.",1,"813-294-9541","Brandon",0,"Also on the first list",[[450,1050],[450,1050],[450,1050],[450,1050],[450,1050],[450,930],null]],["Valrico A Team Air conditioning Repair",1,"813-845-8978","Valrico",0,"",0],["Velocity Air Conditioning",1,"813-669-7009","Tampa",0,"",0],["Ahoy Cooling and Heating",1,"813-596-5766","Temple Terrace",1,"",[[0,1440],[0,1440],[0,1440],[0,1440],[0,1440],[0,1440],null]],["Bloomingdale Air",1,"813-685-2665","Valrico",1,"",[[480,1080],[480,1080],[480,1080],[480,1080],[480,1080],[480,960],null]],["First Response Heating & Cooling",1,"656-208-3548","Plant City",1,"",0],["Flo-Rite Air Conditioning and Heating",1,"813-668-6463","Plant City",1,"",0],["Hot 2 Cold Air Conditioning",1,"813-358-4591","Riverview",1,"",0],["My AC Guy Heating and Cooling LLC",1,"813-541-5642","Valrico",1,"",0],["Nuccio Heating & Air Conditioning Inc",1,"813-961-7895","Tampa",1,"",[[480,1200],[480,1200],[480,1200],[480,1200],[480,1200],[480,1200],[480,1200]]],["Victor Air Conditioning & Heating LLC",1,"813-992-4963","Valrico",1,"",[[420,1140],[420,1140],[420,1140],[420,1140],[420,1140],[420,1140],null]],["Eskimo Bros A/C & Heating",1,"813-790-5809","Tampa",2,"Bigger shop. May already have someone answering phones.",0],["Gould's Air Conditioning & Heating LLC",1,"813-752-1970","Plant City",2,"Bigger shop. May already have someone answering phones.",[[450,1020],[450,1020],[450,1020],[450,1020],[450,1020],[0,1440],[0,1440]]],["Bella Plumbing",2,"727-226-0698","Lutz",0,"",0],["Brandon Plumbing",2,"813-586-3668","Brandon",0,"",[[180,1440],[180,1440],[180,1440],[180,1440],[180,1440],[180,1440],[180,1440]]],["Complete Plumbing & Drain",2,"813-819-9240","Brandon",0,"",0],["Mike Phillips Enterprises Inc The Drain Expert",2,"813-948-6391","Lutz",0,"",[[0,1440],[0,1440],[0,1440],[0,1440],[0,1440],[0,1440],null]],["Same Day Plumbing & Air Riverview",2,"656-269-5036","Riverview",0,"Shares a mailbox address with 2 roofers. Could be a lead-gen listing, so confirm there is a real owner.",0],["5 Star Plumbing and Drains, Inc",2,"813-444-3122","Valrico",1,"",0],["Chris's Plumbing Service",2,"813-623-6830","Riverview",1,"",0],["Ivy Plumbing",2,"813-590-1443","Riverview",1,"",[[420,1020],[420,1020],[420,1020],[420,1020],[420,1020],null,null]],["R.J. Kielty Plumbing, Air Conditioning and Electric",2,"813-661-0707","Valrico",1,"",0],["Tony's Plumbing Solutions",2,"954-643-4076","Riverview",1,"",[[480,1080],[480,1080],[480,1080],[480,1080],[480,1080],[480,900],[480,900]]],["Total Plumbing Solutions",2,"813-935-2733","Lutz",1,"",0],["Grable Plumbing & Air",2,"813-680-4806","Tampa",2,"Bigger shop. May already have someone answering phones.",0],["Buccaneers Garage Door",3,"813-322-6274","Riverview",0,"",0],["Garage Doors Repair You Riverview",3,"813-863-9646","Riverview",0,"",[[300,1320],[300,1320],[300,1320],[300,1320],[300,1320],[300,1320],[300,1320]]],["Local Garage Door Pros",3,"813-822-3050","Brandon",0,"",0],["Riverview Garage Door Service",3,"813-819-0768","Riverview",0,"",0],["Tampa Garage Door Service",3,"813-565-9181","Tampa",0,"",0],["Trinity Garage Door Service LLC - Lutz",3,"813-279-6785","Lutz",1,"",[[420,1260],[420,1260],[420,1260],[420,1260],[420,1260],[420,1260],[420,1260]]],["Certified Garage Door Repair Tampa",3,"813-949-2330","Tampa",2,"Bigger shop. May already have someone answering phones.",0],["Prestige Garage Door Services",3,"813-315-9500","Brandon",2,"Also on the first list; owner Rob answers",[[480,1080],[480,1080],[480,1080],[480,1080],[480,1080],[480,1080],null]],["Affordable Lock & Security Solutions",4,"813-689-5979","Brandon",0,"",0],["Alvarez Professional Locksmiths and Camera Security Systems Inc.",4,"813-294-1470","Valrico",0,"",0],["Brandon Locksmith, LLC",4,"813-267-1289","Brandon",0,"",0],["Let’s Go Locksmith",4,"813-712-0203","Riverview",0,"",0],["Tampa Bay Lock & Key Inc",4,"813-238-8000","Tampa",0,"Also on the first list; owner Sid answers",[[420,1260],[420,1260],[420,1260],[420,1260],[420,1260],[420,1260],[420,1260]]],["A1 Locksmith Services LLC",4,"813-817-5576","Riverview",1,"",[[360,1410],[360,1410],[360,1410],[360,1410],[360,1410],[360,1410],[360,1410]]],["America's Lock and Key",4,"813-774-3665","Tampa",1,"",0],["24/7 Mobile Locksmith - Tampa",4,"813-488-0180","Tampa",2,"Bigger shop. May already have someone answering phones.",[[420,1440],[420,1440],[420,1440],[420,1440],[420,1440],[420,1440],[420,1440]]],["A PLUS QUICK LOCKSMITH",4,"813-699-2323","Tampa",2,"Bigger shop. May already have someone answering phones.",0],["Super Locksmith",4,"813-285-4886","Tampa",2,"Bigger shop. May already have someone answering phones.",0],["A-Rod's Towing & Transport",5,"239-677-9239","Valrico",0,"",0],["A1 tow Masters",5,"863-602-6663","Plant City",0,"",0],["AJ Towing Services",5,"813-748-6826","Tampa",0,"Also on the first list",0],["Adams Global Company",5,"813-445-0520","Gibsonton",0,"",0],["Anchorline Towing And Recovery LLC",5,"813-400-7322","Riverview",0,"",0],["Bergs Towing & Auto Service",5,"813-410-8194","Plant City",0,"",0],["Brewington's Towing & Recovery",5,"813-754-6300","Plant City",0,"",0],["CSG Towing",5,"813-810-6161","Plant City",0,"",0],["Stepp's Towing Service",5,"813-621-8651","Gibsonton",0,"",0],["Tampa Tow Bros LLC",5,"813-697-1777","Tampa",0,"",0],["Cha Cha Express Towing",5,"813-461-6162","Tampa",1,"",0],["Express Towing & Transport",5,"813-661-1100","Valrico",1,"",0],["U-Break I-Tow",5,"813-680-7705","Tampa",2,"Bigger shop. May already have someone answering phones.",0],["Tampa Mobile Tire Assistance",6,"813-580-0101","Tampa",0,"",[[420,1380],[420,1380],[420,1380],[420,1380],[420,1380],[420,1380],[420,1380]]],["Big J's Tire Shop & Mobile Tire Services LLC",6,"813-892-3036","Tampa",1,"",[[600,1440],[600,1440],[600,1440],[600,1440],[600,1440],[600,1440],[600,1440]]],["Tampa Tire Rescue",6,"813-603-6643","Tampa",1,"",0],["Tireman Shop and Mobile Road Services",6,"813-838-0627","Tampa",1,"",[[300,1380],[300,1380],[300,1380],[300,1380],[300,1380],[300,1380],null]],["Moses mobile mechanic 3M",7,"678-826-8490","Riverview",0,"",0],["Simple Solutions Mobile Mechanic",7,"813-541-6114","Brandon",0,"",[[420,1320],[420,1320],[420,1320],[420,1320],[420,1320],[420,1320],[420,1320]]],["j’s mobile mechanics",7,"813-599-3865","Brandon",0,"",0],["Cumba's Mobile Auto Solutions",7,"813-748-0049","Valrico",1,"",0],["Calhoun Septic Tank Service",8,"813-752-9505","Plant City",0,"",[[420,1020],[420,1020],[420,1020],[420,1020],[420,1020],null,null]],["Ted's Septic Tanks",8,"813-685-1830","Seffner",0,"",[[450,990],[450,990],[450,990],[450,990],[450,990],null,null]],["Thomas Kisic Septic Service",8,"813-727-6905","Plant City",0,"",[[420,1080],[420,1080],[420,1080],[420,1080],[420,1080],null,null]],["Whitt's Septic Service",8,"813-798-4463","Plant City",1,"",0],["Quality Septic Inc.",8,"813-754-9891","Plant City",2,"Bigger shop. May already have someone answering phones.",[[420,1020],[420,1020],[420,1020],[420,1020],[420,1020],[420,1020],[420,1020]]],["Second Opinion Electric",9,"813-716-6020","Tampa",0,"",0],["Shalom Electrics, LLC",9,"813-215-2015","Brandon",0,"",[[480,1020],[480,1020],[480,1020],[480,1020],[480,1020],[480,720],null]],["Bolt Roofing",10,"813-418-9523","Riverview",0,"Shares a mailbox address with other listings. Confirm there is a real owner.",0],["Fast Track Roofing",10,"813-606-5256","Riverview",0,"Shares a mailbox address with other listings. Confirm there is a real owner.",0],["Lionheart Roofing",10,"813-344-1622","Valrico",0,"",0],["North Point Roofing",10,"813-424-6834","Brandon",0,"",0],["Westfall Roofing - Brandon",10,"813-567-8934","Brandon",0,"",0],["Experience Tree Service",11,"813-695-8375","Tampa",0,"",[[420,1140],[420,1020],[420,1020],[420,1020],[420,1020],[480,840],null]],["Panorama Tree Care",11,"813-234-9842","Tampa",0,"",[[540,1020],[540,1020],[540,1020],[540,1020],[540,1020],[540,1020],null]],["Sunrise Tree Service",11,"813-918-3147","Tampa",0,"",[[420,1020],[420,1020],[420,1020],[420,1020],[420,1020],[480,1020],[480,1020]]],["Albert & Ellis Landscaping & Tree Service",11,"813-215-1436","Tampa",1,"",0],["Independent Tree Service, Inc.",11,"813-971-6217","Tampa",2,"Bigger shop. May already have someone answering phones.",[[480,1020],[480,1020],[480,1020],[480,1020],[480,1020],null,null]],["Appliance Doctor Pro",12,"813-412-8286","Riverview",0,"",0],["Appliance Repair Specialists",12,"813-446-6242","Brandon",0,"",[[0,1440],[0,1440],[0,1440],[0,1440],[0,1440],null,null]],["Blue Water Pool Care Inc.",13,"813-498-7833","Brandon",0,"",[[450,1020],[450,1020],[450,1020],[450,1020],[480,960],[480,720],null]],["Marshall Pool Services",13,"813-716-1325","Brandon",0,"",[[450,1050],[450,1050],[450,1050],[450,1050],[450,1050],null,null]],["Neighborhood Pool Guys Maintenance and Repairs",13,"656-800-4871","Apollo Beach",0,"",[[360,1080],[360,1080],[360,1080],[360,1080],[360,1080],[360,1080],[360,1080]]],["Julian’s Junk Removal",14,"813-548-6277","Brandon",0,"",0],["Vanish Away Junk",14,"941-879-5492","Brandon",0,"",0],["Trinity Junk Removal Inc",14,"813-426-9257","Riverview",2,"Bigger shop. May already have someone answering phones.",0],["Dumpster Rental Tampa Plus",15,"813-923-9965","Tampa",0,"",[[420,1380],[420,1380],[420,1380],[420,1380],[420,1380],[420,1380],[420,1380]]],["Metalhead Dumpsters",15,"813-897-3399","Tampa",0,"",0],["R&Y Dumpster Kings",15,"813-312-1191","Tampa",0,"",0],["A1 Rapid Release Bail Bonds",16,"813-702-9991","Tampa",0,"Test niche",0],["J & E Bail Bonds Tampa",16,"813-579-6897","Tampa",0,"Test niche",0],["One Stop Bail Bonds",16,"813-485-4499","Tampa",0,"Test niche",0],["Aftermath Bail Bonds",16,"813-620-0298","Tampa",1,"Test niche",0],["BIG JOHN'S BAIL BONDS",16,"813-641-8400","Tampa",1,"Test niche",0]]}</script>
+<script>
+{
+const RAW=JSON.parse(document.getElementById('leads').textContent);
+const fm=m=>{m%=1440;const h=Math.floor(m/60),mi=m%60;return((h+11)%12+1)+':'+String(mi).padStart(2,'0')+' '+(h<12?'AM':'PM')};
+const ds=x=>!x?'Closed':(x[0]===0&&x[1]===1440?'24 hrs':fm(x[0])+' – '+fm(x[1]));
+const hText=w=>{if(!w)return'Listed 24/7';const mo=ds(w[0]),sa=ds(w[5]),su=ds(w[6]);return(sa===mo?'Mon–Sat '+mo:'Mon–Fri '+mo+'; Sat '+sa)+'; Sun '+su};
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+const L=RAW.r.map(([n,k,p,c,pr,no,w])=>({id:slug(n)+'-'+(p.replace(/\D/g,'').slice(-4)||'x'),n,k:RAW.k[k],p,c,pr:['High','Medium','Low'][pr],no,h:hText(w),w:w||Array(7).fill([0,1440])}));
+const ST=['Not called','Testing','Answered test call','Pitched','Demo booked','Sold','Not interested'];
+const SC={'Not called':'','Testing':'s-testing','Answered test call':'s-answered','Pitched':'s-pitched','Demo booked':'s-demo','Sold':'s-sold','Not interested':'s-no'};
+const state={};const q={};let db=null,ready=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=id=>state[id]||{s:'Not called',log:[]};
+const ICON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
+const pad=n=>String(n).padStart(2,'0');
+const localISO=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+const parse=s=>{const [a,b]=s.split('T');const [y,mo,da]=a.split('-').map(Number);const [h,mi]=b.split(':').map(Number);return new Date(y,mo-1,da,h,mi)};
+const short=s=>parse(s).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'});
+const long=s=>{const d=parse(s);return d.toLocaleDateString('en-US',{weekday:'long'})+' at '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})};
+const all24=l=>l.w&&l.w.every(x=>x&&x[0]===0&&x[1]===1440);
+function openNow(l){if(!l.w)return null;const d=new Date(),m=d.getHours()*60+d.getMinutes(),g=(d.getDay()+6)%7,t=l.w[g],y=l.w[(g+6)%7];if(t&&m>=t[0]&&m<t[1])return true;if(y&&y[1]>1440&&m<y[1]-1440)return true;return false}
+function nowText(l){if(all24(l))return['Listed open 24/7',''];const o=openNow(l);if(o===null)return['Hours unknown',''];return o?['Open now','']:['Closed now','closed']}
+function bestNow(l){if(all24(l)){const h=new Date().getHours();return h>=21||h<6}return openNow(l)===false}
+function pitch(st){const wk=Date.now()-7*864e5;const ms=st.log.filter(x=>x.a==='m'&&parse(x.t).getTime()>wk).map(x=>long(x.t));if(!ms.length)return'';if(ms.length===1)return'I called you '+ms[0]+' and got voicemail.';const last=ms.pop();return'I called you '+(ms.length+1)+' times this week: '+ms.join(', ')+' and '+last+'. Voicemail every time.'}
+function body(l){const st=get(l.id);const [nt,nc]=nowText(l);const miss=st.log.filter(x=>x.a==='m');const ans=st.log.filter(x=>x.a==='a');const dis=ready?'':' disabled';const dg=l.p.replace(/\D/g,'');const p=pitch(st);
+return '<header><h3>'+esc(l.n)+'</h3><span class="st '+SC[st.s]+'">'+esc(st.s)+'</span></header>'+
+'<p class="meta">'+esc(l.k)+' · '+esc(l.c)+' · '+esc(l.pr)+' priority</p>'+
+'<p class="hrs"><span class="now '+nc+'" data-now>'+nt+'</span>'+(all24(l)?'':' · '+esc(l.h))+'</p>'+
+(dg?'<a class="call" href="tel:+1'+dg+'">'+ICON+'Call '+esc(l.p)+'</a>':'<p class="nophone">No phone listed. Stop by in person.</p>')+
+'<div class="acts"><button class="m" data-a="m"'+dis+'>No answer</button><button data-a="a"'+dis+'>They answered</button><button data-a="c"'+(dg?'':' disabled')+'>Copy number</button></div>'+
+'<p class="log">'+(miss.length?'<b>'+miss.length+' missed:</b> '+miss.map(x=>esc(short(x.t))).join(', '):'')+(ans.length?(miss.length?' · ':'')+'Answered '+esc(short(ans[ans.length-1].t)):'')+(st.log.length&&ready?'<button class="mini" data-a="u">Undo last</button>':'')+'</p>'+
+'<p class="pitch">'+(p?'<q>'+esc(p)+'</q><button class="mini" data-a="cp">Copy this line</button>':'')+'</p>'+
+'<label class="stl">Status<select data-a="s"'+dis+'>'+ST.map(s=>'<option'+(s===st.s?' selected':'')+'>'+s+'</option>').join('')+'</select></label>'+
+'<p class="nt">'+esc(l.no)+'</p>'}
+const list=$('list');
+list.innerHTML=L.map(l=>'<article class="card" id="c-'+esc(l.id)+'" data-id="'+esc(l.id)+'">'+body(l)+'</article>').join('');
+const byId=Object.fromEntries(L.map(l=>[l.id,l]));
+function paint(id){const el=document.getElementById('c-'+id);if(!el)return;if(el.contains(document.activeElement)&&document.activeElement.tagName==='SELECT')return;el.innerHTML=body(byId[id])}
+const niches=[...new Set(L.map(l=>l.k))];$('fn').innerHTML+=niches.map(n=>'<option>'+esc(n)+'</option>').join('');
+$('fs').innerHTML+=ST.map(s=>'<option>'+s+'</option>').join('');
+function filter(){const t=$('q').value.trim().toLowerCase(),n=$('fn').value,s=$('fs').value,bn=$('fnow').getAttribute('aria-pressed')==='true',hi=$('fhi').getAttribute('aria-pressed')==='true';let c=0;
+for(const l of L){const st=get(l.id);const ok=(!t||(l.n+' '+l.c).toLowerCase().includes(t))&&(!n||l.k===n)&&(!s||st.s===s)&&(!bn||bestNow(l))&&(!hi||l.pr==='High');document.getElementById('c-'+l.id).style.display=ok?'':'none';if(ok)c++}
+$('count').textContent='Showing '+c+' of '+L.length;$('empty').hidden=c>0}
+function stats(){let left=0,miss=0,demo=0,sold=0;for(const l of L){const st=get(l.id);if(st.s==='Not called')left++;miss+=st.log.filter(x=>x.a==='m').length;if(st.s==='Demo booked')demo++;if(st.s==='Sold')sold++}
+$('st-left').textContent=left;$('st-miss').textContent=miss;$('st-demo').textContent=demo;$('st-sold').textContent=sold}
+function note(t){$('nb').textContent=t}
+const KEY='rs-dialer-calls-v1';
+function save(id){stats();filter();try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){note('This browser is not saving your taps. Turn off private browsing to keep them.')}}
+function act(id,a,val){const st=get(id);const s={s:st.s,log:st.log.slice()};const t=localISO(new Date());
+if(a==='m'){s.log.push({t,a:'m'});if(s.s==='Not called')s.s='Testing'}
+else if(a==='a'){s.log.push({t,a:'a'});if(s.s==='Not called'||s.s==='Testing')s.s='Answered test call'}
+else if(a==='u'){s.log.pop()}
+else if(a==='s'){s.s=val}
+state[id]=s;paint(id);save(id)}
+function copy(txt,btn){const old=btn.textContent;navigator.clipboard.writeText(txt).then(()=>{btn.textContent='Copied'},()=>{btn.textContent='Copy failed'}).finally(()=>setTimeout(()=>{btn.textContent=old},1500))}
+list.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=b.closest('.card').dataset.id;const a=b.dataset.a;
+if(a==='c')return copy(byId[id].p,b);if(a==='cp')return copy(pitch(get(id)),b);if(!ready)return;act(id,a)});
+list.addEventListener('change',e=>{const s=e.target.closest('select[data-a=s]');if(!s||!ready)return;act(s.closest('.card').dataset.id,'s',s.value)});
+$('q').addEventListener('input',filter);$('fn').addEventListener('change',filter);$('fs').addEventListener('change',filter);
+for(const id of ['fnow','fhi'])$(id).addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');filter()});
+function goLive(msg){if(!ready){ready=true;for(const l of L)paint(l.id)}note(msg||'')}
+setInterval(()=>{for(const l of L){const el=document.querySelector('#c-'+CSS.escape(l.id)+' [data-now]');if(el){const [t,c]=nowText(l);el.textContent=t;el.className='now '+c}}filter()},60000);
+filter();stats();
+try{const raw=JSON.parse(localStorage.getItem(KEY)||'{}');for(const id in raw){const d=raw[id];if(byId[id]&&d)state[id]={s:ST.includes(d.s)?d.s:'Not called',log:Array.isArray(d.log)?d.log.filter(x=>x&&typeof x.t==='string'&&(x.a==='m'||x.a==='a')):[]}}}catch(e){}
+stats();filter();goLive('');
+}
+</script>
+</body>
+</html>
