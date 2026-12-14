@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Florida Tow LLC | 24/7 Towing in Seffner &amp; Tampa (Design Preview)</title>
+<meta name="description" content="Design preview of a new website for Florida Tow LLC: day and night towing and roadside assistance from Seffner, FL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--palm:#0f3d2e;--palm2:#145240;--sun:#f26b1d;--sun-d:#d85810;--gold:#ffc145;--cream:#fbf5ea;--ink:#16211c;--mute:#5f6b64;--line:#e8dfcd}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"DM Sans",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--cream);font-size:17px;line-height:1.6;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.02;letter-spacing:-.02em}
+  .wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+  .preview-banner{background:var(--palm);color:#e8f1ec;text-align:center;font-size:14px;padding:8px 14px}
+  .nav{position:sticky;top:0;z-index:40;background:var(--cream);border-bottom:2px solid var(--ink)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:72px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .sunmark{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 50% 60%,var(--gold) 0 38%,var(--sun) 39% 100%);border:2px solid var(--ink)}
+  .bn{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px}
+  .links{display:flex;gap:24px;font-weight:500;font-size:15px}
+  .links a{text-decoration:none}
+  .links a:hover{color:var(--sun-d)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid var(--ink);cursor:pointer;font-family:inherit;box-shadow:4px 4px 0 var(--ink);transition:transform .12s ease,box-shadow .12s ease}
+  .btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+  .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+  .btn-sun{background:var(--sun);color:#fff}
+  .btn-cream{background:#fff;color:var(--ink)}
+  .btn-palm{background:var(--palm);color:#fff}
+  .callbtn{white-space:nowrap}
+  /* hero */
+  .hero{padding:60px 0 40px;text-align:center}
+  .chip{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:14px;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;background:var(--gold)}
+  .hero h1{font-size:clamp(46px,8vw,104px);font-weight:800;margin:20px auto 18px;max-width:11ch}
+  .hero h1 em{font-style:normal;color:var(--sun)}
+  .lead{font-size:20px;color:#3a463f;max-width:36em;margin:0 auto 28px}
+  .ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+  .hero-ph{margin:48px auto 0;width:min(1140px,100% - 40px);border:2px solid var(--ink);border-radius:24px;overflow:hidden;aspect-ratio:16/8;background:var(--palm2);box-shadow:8px 8px 0 var(--ink)}
+  .hero-ph img{width:100%;height:100%;object-fit:cover}
+  /* list strip */
+  .strip{background:var(--palm);color:#fff;margin-top:70px}
+  .strip .wrap{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;padding:22px 0}
+  .strip span{border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font-weight:500}
+  section{padding:84px 0}
+  .eyebrow{font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--sun-d);margin:0 0 10px}
+  h2{font-size:clamp(34px,4.8vw,58px);font-weight:800;margin:0 0 16px}
+  .sub{color:var(--mute);font-size:18px;max-width:40em;margin:0 0 40px}
+  /* services */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:26px;box-shadow:5px 5px 0 var(--ink)}
+  .card .ic{width:48px;height:48px;border-radius:12px;background:var(--gold);border:2px solid var(--ink);display:grid;place-items:center;margin-bottom:14px}
+  .card h3{font-size:23px;margin:0 0 6px}
+  .card p{margin:0;color:var(--mute)}
+  .card.big{grid-column:span 2;background:var(--palm);color:#fff}
+  .card.big p{color:#cfe1d8}
+  .card.big .ic{background:var(--sun)}
+  /* day night */
+  .dn{background:#fff;border-block:2px solid var(--ink)}
+  .dn .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);border-radius:22px;overflow:hidden}
+  .day,.night{padding:40px}
+  .day{background:var(--gold)}
+  .night{background:var(--ink);color:#fff}
+  .day h3,.night h3{font-size:34px;margin:0 0 10px}
+  .night p{color:#cfd8d3}
+  .counties{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .counties span{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:6px 12px;font-weight:700}
+  /* reviews */
+  .revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .rev{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:24px;display:flex;flex-direction:column}
+  .rev .s{color:var(--sun);letter-spacing:3px;margin-bottom:8px}
+  .rev blockquote{margin:0 0 14px;flex:1}
+  .rev cite{font-style:normal;font-weight:700}
+  /* area */
+  .area .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+  .addr{font-family:"Bricolage Grotesque",sans-serif;font-size:26px;font-weight:700;line-height:1.2;margin:6px 0 18px}
+  .map{border:2px solid var(--ink);border-radius:20px;overflow:hidden;aspect-ratio:4/3.2;background:#dfe7e2;box-shadow:6px 6px 0 var(--ink)}
+  .map iframe{width:100%;height:100%;border:0;display:block}
+  .mlink{display:inline-block;margin-top:16px;font-weight:700;color:var(--palm)}
+  /* form */
+  .q{background:var(--palm);color:#fff}
+  .q .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:46px;align-items:start}
+  .q h2{color:#fff}
+  .q .sub{color:#cfe1d8}
+  .form{background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:20px;padding:30px;box-shadow:8px 8px 0 var(--gold)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .f{margin-bottom:16px}
+  label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+  input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 4px rgba(242,107,29,.35)}
+  textarea{min-height:100px;resize:vertical}
+  .send{display:flex;flex-wrap:wrap;gap:14px}
+  .fine{font-size:14px;color:var(--mute);margin-top:14px}
+  .bigph{display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(38px,5vw,58px);color:var(--gold);text-decoration:none;margin:8px 0}
+  footer{background:var(--ink);color:#bfcac4;padding:54px 0 110px;font-size:15px}
+  footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
+  footer h4{color:#fff;font-family:"Bricolage Grotesque",sans-serif;margin:0 0 10px;font-size:18px}
+  footer p{margin:0 0 6px}
+  footer a{color:#fff}
+  .credit{grid-column:1/-1;border-top:1px solid #2c3a33;padding-top:18px;font-size:13px;color:#8b9891}
+  .mbar{display:none}
+  @media (max-width:980px){
+    .grid,.revs{grid-template-columns:1fr 1fr}
+    .card.big{grid-column:span 2}
+    .dn .wrap,.area .wrap,.q .wrap{grid-template-columns:1fr}
+    .links{display:none}
+    footer .wrap{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    section{padding:62px 0}
+    .wrap{width:calc(100% - 32px)}
+    .bn{font-size:19px}
+    .sunmark{width:34px;height:34px}
+    .callbtn{padding:10px 14px;font-size:16px}
+    .callbtn .nt{display:none}
+    .hero{padding:40px 0 20px}
+    .lead{font-size:18px}
+    .ctas .btn{flex:1 1 100%}
+    .hero-ph{width:calc(100% - 32px);aspect-ratio:4/3;box-shadow:5px 5px 0 var(--ink);margin-top:36px}
+    .strip{margin-top:50px}
+    .grid,.revs{grid-template-columns:1fr}
+    .card.big{grid-column:auto}
+    .day,.night{padding:28px}
+    .dn .wrap{width:calc(100% - 32px)}
+    .row{grid-template-columns:1fr}
+    .form{padding:22px;box-shadow:5px 5px 0 var(--gold)}
+    .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;border-top:2px solid var(--ink)}
+    .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px 10px;font-weight:700;font-size:17px;text-decoration:none}
+    .mbar .c{background:var(--sun);color:#fff}
+    .mbar .t{background:var(--palm);color:#fff}
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-banner">Design preview by Rojas &amp; Shibly Webs for Florida Tow LLC. This is not the live site.</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Florida Tow LLC home"><span class="sunmark" aria-hidden="true"></span><span class="bn">Florida Tow</span></a>
+    <nav class="links" aria-label="Main"><a href="#services">Services</a><a href="#hours">Day &amp; night</a><a href="#reviews">Reviews</a><a href="#area">Location</a><a href="#request">Request a tow</a></nav>
+    <a class="btn btn-sun callbtn" href="tel:+18133520586" aria-label="Call Florida Tow at (813) 352-0586"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z" fill="currentColor"/></svg>Call<span class="nt">&nbsp;(813) 352-0586</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <span class="chip">☀ Day &amp; night roadside assistance</span>
+      <h1>Stuck? We'll have a tow <em>ready for you.</em></h1>
+      <p class="lead">Reliable towing and roadside recovery from Seffner, serving Hillsborough, Pinellas and Manatee counties. Light-duty and medium-duty towing at a 24-hour rate.</p>
+      <div class="ctas">
+        <a class="btn btn-sun" href="tel:+18133520586">Call (813) 352-0586</a>
+        <a class="btn btn-cream" href="sms:+18133520586?&amp;body=Hi%20Florida%20Tow%2C%20I%20need%20a%20tow.%20My%20location%3A%20">Text us</a>
+      </div>
+    </div>
+    <div class="hero-ph"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3NCWjGaySsRAwjEEIzAezyRJrWf/hf_20261212_033031_2871f7ed-2f78-4ab9-a48c-5d4aac1f6fec.png" alt="Tow truck at work" width="1200" height="900" onerror="this.style.display='none'"></div>
+    <div class="strip" role="note"><div class="wrap"><span>Light-duty towing</span><span>Medium-duty towing</span><span>Roadside assistance</span><span>Fuel delivery</span><span>Tire changes</span><span>Lockouts</span><span>Battery jumps</span></div></div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h2>Towing and roadside help</h2>
+      <p class="sub">Whatever stopped you, Florida Tow can help get you and your vehicle to safety.</p>
+      <div class="grid">
+        <article class="card big"><div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16211c" stroke-width="2" stroke-linecap="round"><path d="M3 13h12l3-5h3v8h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div><h3>Light &amp; medium-duty towing</h3><p>A professional lift for your vehicle no matter where you end up on your daily commute. Light-duty and medium-duty towing and recovery at a 24-hour rate.</p></article>
+        <article class="card"><div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16211c" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><h3>Roadside assistance</h3><p>Flat tire or dead battery, we're happy to take a look, no matter the time of day.</p></article>
+        <article class="card"><div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16211c" stroke-width="2" stroke-linecap="round"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M14 9h2a2 2 0 0 1 2 2v5a1 1 0 0 0 2 0V8l-3-3"/></svg></div><h3>Fuel delivery</h3><p>Ran out of gas? We bring fuel to you.</p></article>
+        <article class="card"><div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16211c" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2M6 11v2M10 11v2"/></svg></div><h3>Battery jumps</h3><p>A jump to get your engine going again.</p></article>
+        <article class="card"><div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16211c" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Tire changes</h3><p>Flat on the side of the road? We'll swap it.</p></article>
+        <article class="card"><div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16211c" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Lockouts</h3><p>Keys locked inside? Call and we'll come help.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dn" id="hours">
+    <div class="wrap">
+      <div class="day"><h3>By day</h3><p>Trust us to deliver a professional lift for your vehicle no matter where you end up in your daily commute.</p></div>
+      <div class="night"><h3>By night</h3><p>No matter the emergency, we work quickly and reliably to get you and your vehicle to safety.</p>
+        <div class="counties"><span>Hillsborough</span><span>Pinellas</span><span>Manatee</span></div></div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <p class="eyebrow">Reviews</p>
+      <h2>Drivers we've helped</h2>
+      <div class="revs" style="margin-top:30px">
+        <figure class="rev"><div class="s" aria-hidden="true">★★★★★</div><blockquote>"Tony was a great driver that provided excellent service. He went out of his way and managed to find my car in a difficult spot, and was highly communicative during the process."</blockquote><figcaption><cite>Dan Frana</cite></figcaption></figure>
+        <figure class="rev"><div class="s" aria-hidden="true">★★★★★</div><blockquote>"Tony was great, did everything he could to get my dead car towed for me. He had really good customer service and did an overall great job."</blockquote><figcaption><cite>Chigozie Nnatuanya</cite></figcaption></figure>
+        <figure class="rev"><div class="s" aria-hidden="true">★★★★★</div><blockquote>"Cody was very professional and helpful. Did an excellent job. Thanks"</blockquote><figcaption><cite>Neoma Hargrove</cite></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="area" id="area" style="padding-top:20px">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Find us</p>
+        <h2>Based in Seffner</h2>
+        <p class="addr">11713 US 92<br>Seffner, FL 33584</p>
+        <p class="sub" style="margin-bottom:0">Right on US 92 in east Hillsborough, serving Tampa and Hillsborough, Pinellas and Manatee counties.</p>
+      </div>
+      <div>
+        <div class="map"><iframe title="Map of Florida Tow LLC, 11713 US 92, Seffner" src="https://www.google.com/maps?q=Florida+Tow+LLC,+11713+US+92,+Seffner,+FL+33584&amp;z=13&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <a class="mlink" href="https://www.google.com/maps/search/?api=1&amp;query=Florida+Tow+LLC,+11713+US+92,+Seffner,+FL+33584" target="_blank" rel="noopener">Open in Google Maps →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="q" id="request">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" style="color:var(--gold)">Request a tow</p>
+        <h2>Send your location</h2>
+        <p class="sub">Fill this in and tap send. It opens a text or email to Florida Tow with your details already written out.</p>
+        <p style="margin:0;font-weight:700">Need help now? Call:</p>
+        <a class="bigph" href="tel:+18133520586">(813) 352-0586</a>
+        <p class="fine" style="color:#cfe1d8"><a href="mailto:floridatowllc@gmail.com">floridatowllc@gmail.com</a></p>
+      </div>
+      <form class="form" id="quoteForm" novalidate>
+        <div class="row">
+          <div class="f"><label for="t-name">Name</label><input id="t-name" name="name" autocomplete="name" required></div>
+          <div class="f"><label for="t-phone">Phone</label><input id="t-phone" name="phone" type="tel" autocomplete="tel" required></div>
+        </div>
+        <div class="f"><label for="t-need">What do you need?</label><select id="t-need" name="need"><option>Tow</option><option>Flat tire / tire change</option><option>Battery jump</option><option>Lockout</option><option>Fuel delivery</option><option>Something else</option></select></div>
+        <div class="f"><label for="t-where">Where are you?</label><input id="t-where" name="where" placeholder="Road, exit, cross street or landmark" required></div>
+        <div class="row">
+          <div class="f"><label for="t-car">Vehicle</label><input id="t-car" name="car" placeholder="Year, make, model"></div>
+          <div class="f"><label for="t-to">Tow to (optional)</label><input id="t-to" name="to" placeholder="Shop or address"></div>
+        </div>
+        <div class="f"><label for="t-notes">Notes</label><textarea id="t-notes" name="notes" placeholder="Anything we should know"></textarea></div>
+        <div class="send"><button type="button" class="btn btn-sun" id="sendText">Send by text</button><button type="button" class="btn btn-palm" id="sendEmail">Send by email</button></div>
+        <p class="fine">Nothing is sent until you press send in your messages or email app.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><div class="brand" style="margin-bottom:12px"><span class="sunmark" aria-hidden="true"></span><span class="bn" style="color:#fff">Florida Tow LLC</span></div><p>The fast and dependable tow truck company. Day and night towing and roadside assistance from Seffner.</p></div>
+    <div><h4>Contact</h4><p><a href="tel:+18133520586">(813) 352-0586</a></p><p><a href="mailto:floridatowllc@gmail.com">floridatowllc@gmail.com</a></p><p>Day &amp; night service</p></div>
+    <div><h4>Location</h4><p>11713 US 92<br>Seffner, FL 33584</p></div>
+    <p class="credit">Design preview by Rojas &amp; Shibly Webs. Not the live Florida Tow LLC website.</p>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Quick contact">
+  <a class="c" href="tel:+18133520586"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z" fill="currentColor"/></svg>Call</a>
+  <a class="t" href="sms:+18133520586?&amp;body=Hi%20Florida%20Tow%2C%20I%20need%20a%20tow.%20My%20location%3A%20"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Text</a>
+</nav>
+
+<script>
+(function(){
+  var form=document.getElementById('quoteForm');
+  function v(n){var el=form.elements[n];return el&&el.value?el.value.trim():'';}
+  function msg(){var l=['Hi Florida Tow,','Name: '+v('name'),'Phone: '+v('phone'),'Need: '+v('need'),'Location: '+v('where')];if(v('car'))l.push('Vehicle: '+v('car'));if(v('to'))l.push('Tow to: '+v('to'));if(v('notes'))l.push('Notes: '+v('notes'));return l.join('\n');}
+  function ok(){var req=['name','phone','where'];for(var i=0;i<req.length;i++){var el=form.elements[req[i]];if(!el.value.trim()){el.setCustomValidity('Please fill this in');el.reportValidity();el.setCustomValidity('');el.focus();return false;}}return true;}
+  document.getElementById('sendText').addEventListener('click',function(){if(!ok())return;location.href='sms:+18133520586?&body='+encodeURIComponent(msg());});
+  document.getElementById('sendEmail').addEventListener('click',function(){if(!ok())return;location.href='mailto:floridatowllc@gmail.com?subject='+encodeURIComponent('Tow request from website')+'&body='+encodeURIComponent(msg());});
+})();
+</script>
+</body>
+</html>

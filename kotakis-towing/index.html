@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kotakis Towing &amp; Recovery | Clearwater Towing &amp; Impound (Design Preview)</title>
+<meta name="description" content="Design preview of a new website for Kotakis Towing & Recovery: 24/7 towing, roadside help and private property impound in Clearwater and Pinellas County.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0b2236;--deep:#071827;--sea:#167c86;--foam:#e8f4f3;--sand:#f7f3ec;--orange:#ff6b1a;--orange-d:#e0550a;--ink:#10202d;--mute:#5b6b77;--line:#d9e4e6}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Public Sans",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--sand);font-size:17px;line-height:1.6;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;letter-spacing:-.01em;line-height:1.05}
+  .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+  .preview-banner{background:var(--orange);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:8px 14px}
+  .nav{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:74px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .mark{width:42px;height:42px;border-radius:50%;border:3px solid var(--orange);display:grid;place-items:center;font-family:"Archivo",sans-serif;font-weight:900;font-size:20px}
+  .bn{font-family:"Archivo",sans-serif;font-weight:800;font-size:19px;line-height:1.1}
+  .bn small{display:block;font-family:"Public Sans",sans-serif;font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fd4d6}
+  .links{display:flex;gap:24px;font-size:15px;font-weight:600}
+  .links a{text-decoration:none;color:#cfe3e6}
+  .links a:hover{color:#fff}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:6px;font-family:"Archivo",sans-serif;font-weight:700;font-size:17px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s ease,color .15s ease}
+  .btn-o{background:var(--orange);color:#fff}
+  .btn-o:hover{background:var(--orange-d)}
+  .btn-w{border-color:#fff;color:#fff}
+  .btn-w:hover{background:#fff;color:var(--navy)}
+  .btn-n{background:var(--navy);color:#fff}
+  .btn-n:hover{background:var(--deep)}
+  .callbtn{white-space:nowrap}
+  /* hero */
+  .hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:auto -10% -2px -10%;height:90px;background:var(--sand);clip-path:polygon(0 60%,10% 45%,22% 58%,36% 40%,50% 55%,64% 38%,78% 52%,90% 40%,100% 50%,100% 100%,0 100%)}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;padding:64px 0 120px}
+  .tag{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);background:#9fd4d6;padding:6px 12px;border-radius:4px}
+  .hero h1{font-size:clamp(42px,6vw,78px);font-weight:900;margin:18px 0 18px}
+  .hero h1 span{color:var(--orange)}
+  .lead{font-size:19px;color:#cfe3e6;max-width:33em;margin:0 0 28px}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .ph{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#173a52;box-shadow:0 30px 60px rgba(0,0,0,.35);outline:6px solid rgba(255,255,255,.08);outline-offset:10px}
+  .ph img{width:100%;height:100%;object-fit:cover}
+  /* paths */
+  .paths{margin-top:-60px;position:relative;z-index:2}
+  .paths .wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .path{background:#fff;border-radius:10px;padding:28px;border-top:5px solid var(--orange);box-shadow:0 18px 40px rgba(11,34,54,.12)}
+  .path.pm{border-top-color:var(--sea)}
+  .path h3{font-size:24px;margin:0 0 8px}
+  .path p{margin:0 0 14px;color:var(--mute)}
+  .path ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+  .path li{background:var(--foam);color:var(--navy);font-weight:600;font-size:14px;padding:5px 11px;border-radius:4px}
+  section{padding:84px 0}
+  .eyebrow{font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--sea);margin:0 0 10px}
+  h2{font-size:clamp(32px,4.4vw,52px);font-weight:900;margin:0 0 16px;color:var(--navy)}
+  .sub{max-width:42em;color:var(--mute);font-size:18px;margin:0 0 40px}
+  /* services */
+  .svc-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .col h3{font-size:20px;text-transform:uppercase;letter-spacing:.06em;color:var(--sea);margin:0 0 14px}
+  .svc{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+  .svc .i{width:44px;height:44px;border-radius:8px;background:var(--navy);display:grid;place-items:center}
+  .svc h4{margin:0 0 4px;font-family:"Archivo",sans-serif;font-size:19px;color:var(--navy)}
+  .svc p{margin:0;color:var(--mute);font-size:16px}
+  /* steps */
+  .steps-sec{background:#fff}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .step{padding:30px;border-right:1px solid var(--line);position:relative}
+  .step:last-child{border-right:0}
+  .step b{font-family:"Archivo",sans-serif;font-size:56px;font-weight:900;color:var(--foam);-webkit-text-stroke:2px var(--sea);line-height:1}
+  .step h3{font-size:23px;color:var(--navy);margin:10px 0 8px}
+  .step p{margin:0;color:var(--mute)}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+  .fact{background:var(--navy);color:#fff;border-radius:10px;padding:22px}
+  .fact strong{display:block;font-family:"Archivo",sans-serif;font-size:20px;margin-bottom:4px}
+  .fact span{color:#cfe3e6;font-size:15px}
+  /* reviews */
+  .revs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .rev{background:#fff;border-radius:10px;padding:26px;border:1px solid var(--line);display:flex;flex-direction:column}
+  .rev .s{color:var(--orange);letter-spacing:3px;margin-bottom:8px}
+  .rev blockquote{margin:0 0 14px;flex:1}
+  .rev cite{font-style:normal;font-weight:700;color:var(--navy)}
+  /* area */
+  .area{background:var(--foam)}
+  .area .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .towns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  .towns span{background:#fff;border:1px solid var(--line);border-radius:4px;padding:6px 12px;font-weight:600;font-size:15px;color:var(--navy)}
+  .addr{background:#fff;border-radius:10px;padding:16px 18px;border-left:5px solid var(--orange);margin-bottom:10px}
+  .addr b{display:block;color:var(--navy)}
+  .map{border-radius:10px;overflow:hidden;background:#cfe3e6;aspect-ratio:4/3.3;border:1px solid var(--line)}
+  .map iframe{width:100%;height:100%;border:0;display:block}
+  .mlink{display:inline-block;margin-top:12px;font-weight:700;color:var(--sea)}
+  /* form */
+  .q .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:46px;align-items:start}
+  .card{background:#fff;border-radius:10px;padding:30px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(11,34,54,.08)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .f{margin-bottom:16px}
+  label{display:block;font-weight:700;font-size:15px;margin-bottom:6px;color:var(--navy)}
+  input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #c6d4d7;border-radius:6px;background:#fbfdfd;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sea);box-shadow:0 0 0 4px rgba(22,124,134,.15)}
+  textarea{min-height:100px;resize:vertical}
+  .send{display:flex;flex-wrap:wrap;gap:12px}
+  .fine{font-size:14px;color:var(--mute);margin-top:12px}
+  .bigph{display:block;font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(36px,4.8vw,54px);color:var(--orange);text-decoration:none;margin:8px 0}
+  footer{background:var(--deep);color:#a9c3c9;padding:54px 0 110px;font-size:15px}
+  footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
+  footer h4{color:#fff;font-family:"Archivo",sans-serif;margin:0 0 10px}
+  footer p{margin:0 0 6px}
+  footer a{color:#fff}
+  .credit{grid-column:1/-1;border-top:1px solid #1d3a4f;padding-top:18px;font-size:13px;color:#7e9aa3}
+  .mbar{display:none}
+  @media (max-width:980px){
+    .hero .wrap,.area .wrap,.q .wrap,.svc-cols{grid-template-columns:1fr}
+    .paths .wrap,.revs,.facts{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .step{border-right:0;border-bottom:1px solid var(--line)}
+    .step:last-child{border-bottom:0}
+    .links{display:none}
+    footer .wrap{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    section{padding:62px 0}
+    .wrap{width:calc(100% - 32px)}
+    .bn{font-size:16px}
+    .bn small{font-size:11px}
+    .mark{width:36px;height:36px;font-size:17px}
+    .callbtn{padding:11px 15px;font-size:16px}
+    .callbtn .nt{display:none}
+    .hero .wrap{padding:40px 0 110px;gap:34px}
+    .ctas .btn{flex:1 1 100%}
+    .ph{outline-offset:6px}
+    .row{grid-template-columns:1fr}
+    .card{padding:22px}
+    .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;box-shadow:0 -8px 22px rgba(7,24,39,.3)}
+    .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px 10px;font-family:"Archivo",sans-serif;font-weight:700;font-size:17px;text-decoration:none;color:#fff}
+    .mbar .c{background:var(--orange)}
+    .mbar .t{background:var(--navy)}
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-banner">Design preview by Rojas &amp; Shibly Webs for Kotakis Towing &amp; Recovery. This is not the live site.</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Kotakis Towing &amp; Recovery home"><span class="mark" aria-hidden="true">K</span><span class="bn">Kotakis Towing<small>&amp; Recovery &middot; Clearwater</small></span></a>
+    <nav class="links" aria-label="Main"><a href="#services">Services</a><a href="#how">How it works</a><a href="#area">Service area</a><a href="#request">Request service</a></nav>
+    <a class="btn btn-o callbtn" href="tel:+17274471952" aria-label="Call Kotakis Towing at (727) 447-1952"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z" fill="currentColor"/></svg>Call<span class="nt">&nbsp;(727) 447-1952</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <div class="wrap">
+      <div>
+        <span class="tag">Open 24 hours &middot; 7 days</span>
+        <h1>Clearwater towing, <span>day or night.</span></h1>
+        <p class="lead">24/7 emergency towing and roadside assistance for drivers, and private property impound for owners and managers across Clearwater and the greater Pinellas County area.</p>
+        <div class="ctas">
+          <a class="btn btn-o" href="tel:+17274471952">Call (727) 447-1952</a>
+          <a class="btn btn-w" href="sms:+17274471952?&amp;body=Hi%20Kotakis%20Towing%2C%20I%20need%20help.%20My%20location%3A%20">Text us</a>
+        </div>
+      </div>
+      <div class="ph"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3NCWjGaySsRAwjEEIzAezyRJrWf/hf_20261212_033031_2871f7ed-2f78-4ab9-a48c-5d4aac1f6fec.png" alt="Tow truck at work" width="1200" height="900" onerror="this.style.display='none'"></div>
+    </div>
+  </section>
+
+  <div class="paths">
+    <div class="wrap">
+      <div class="path">
+        <h3>Stuck on the road?</h3>
+        <p>Flat tire, dead battery, locked out or out of gas, we come to you any hour.</p>
+        <ul><li>Towing</li><li>Jumpstarts</li><li>Lockouts</li><li>Tire changes</li><li>Fuel</li><li>Winch outs</li></ul>
+      </div>
+      <div class="path pm">
+        <h3>Manage a property?</h3>
+        <p>We enforce your reserved spaces, stenciled red zones, entrances and exits when requested.</p>
+        <ul><li>Private property impound</li><li>Property management towing</li><li>Junk car removal</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h2>Towing, recovery and impound</h2>
+      <p class="sub">From compact cars and SUVs to motorcycles, luxury vehicles and heavy-duty trucks.</p>
+      <div class="svc-cols">
+        <div class="col">
+          <h3>For drivers</h3>
+          <div class="svc"><span class="i" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 13h12l3-5h3v8h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><div><h4>Automobile towing</h4><p>Standard towing for cars and SUVs.</p></div></div>
+          <div class="svc"><span class="i" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="2" y="9" width="20" height="7" rx="1"/><path d="M6 16v2M18 16v2"/></svg></span><div><h4>Flat bed towing</h4><p>Safe transport and protection for luxury cars, SUVs and heavy-duty vehicles.</p></div></div>
+          <div class="svc"><span class="i" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span><div><h4>Long distance towing</h4><p>Safe, efficient transport of vehicles across extended distances.</p></div></div>
+          <div class="svc"><span class="i" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="16" r="3"/><circle cx="18" cy="16" r="3"/><path d="M6 16l4-7h5l3 7"/></svg></span><div><h4>Special vehicle towing</h4><p>From motorcycles to exotic cars and beyond, transport tailored to each vehicle.</p></div></div>
+          <div class="svc"><span class="i" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M6 9l6 6 6-6M4 21h16"/></svg></span><div><h4>Auto transport &amp; recovery</h4><p>Recovery after an accident or from challenging terrain, handled safely.</p></div></div>
+          <div class="svc"><span class="i" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><div><h4>Roadside assistance</h4><p>Flat tire, jump start or out of gas, the team is ready to help promptly.</p></div></div>
+          <div class="svc"><span class="i" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><h4>Lockouts &amp; jumpstarts</h4><p>Quick help when you're locked out or facing a dead battery.</p></div></div>
+          <div class="svc"><span class="i" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span><div><h4>Tire changes &amp; winch outs</h4><p>Tire changes on the roadside or at home, and winch outs for vehicles stuck in mud or sand.</p></div></div>
+        </div>
+        <div class="col">
+          <h3>For property owners</h3>
+          <div class="svc"><span class="i" aria-hidden="true" style="background:var(--sea)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></span><div><h4>Private property impound</h4><p>Swift, professional removal of unauthorized vehicles to keep your property safe.</p></div></div>
+          <div class="svc"><span class="i" aria-hidden="true" style="background:var(--sea)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg></span><div><h4>Property management towing</h4><p>Help for owners and managers enforcing parking rules and keeping access clear.</p></div></div>
+          <div class="svc"><span class="i" aria-hidden="true" style="background:var(--sea)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></span><div><h4>Junk car removal</h4><p>Hassle-free disposal of old, unwanted vehicles with environmentally responsible practices.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps-sec" id="how">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2>Three simple steps</h2>
+      <div class="steps" style="margin-top:30px">
+        <div class="step"><b>1</b><h3>Contact us</h3><p>Call (727) 447-1952 or send a request below, any hour of the day.</p></div>
+        <div class="step"><b>2</b><h3>Assessment</h3><p>We look at your vehicle or your property's parking needs.</p></div>
+        <div class="step"><b>3</b><h3>Swift solution</h3><p>Our trained technicians handle the job with state-of-the-art towing equipment.</p></div>
+      </div>
+      <div class="facts">
+        <div class="fact"><strong>Over a decade</strong><span>serving Clearwater and the greater Pinellas County area</span></div>
+        <div class="fact"><strong>24/7</strong><span>emergency towing and roadside assistance</span></div>
+        <div class="fact"><strong>Safety first</strong><span>trained technicians following strict safety protocols</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <p class="eyebrow">Reviews</p>
+      <h2>What customers say</h2>
+      <div class="revs" style="margin-top:30px">
+        <figure class="rev"><div class="s" aria-hidden="true">★★★★★</div><blockquote>"Fast response and excellent service! Kotakis Towing helped me out of a jam with a flat tire on a busy highway. They arrived quickly and got me back on the road in no time. Highly recommend!"</blockquote><figcaption><cite>Sarah J</cite></figcaption></figure>
+        <figure class="rev"><div class="s" aria-hidden="true">★★★★★</div><blockquote>"Needed a jumpstart in the middle of the night, and Kotakis Towing came to the rescue! The technician was friendly and got my car running again within minutes."</blockquote><figcaption><cite>Michael T</cite></figcaption></figure>
+        <figure class="rev"><div class="s" aria-hidden="true">★★★★★</div><blockquote>"Had to use their private property impound service for unauthorized vehicles in our lot. Kotakis Towing handled everything smoothly and professionally."</blockquote><figcaption><cite>David L</cite></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="area" id="area">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Service area</p>
+        <h2>Pinellas County</h2>
+        <p class="sub" style="margin-bottom:20px">Proudly part of the Clearwater and Clearwater Beach community, serving:</p>
+        <div class="towns"><span>Clearwater</span><span>Clearwater Beach</span><span>Largo</span><span>St. Petersburg</span><span>Pinellas Park</span><span>Dunedin</span><span>Tarpon Springs</span><span>Safety Harbor</span><span>Seminole</span><span>Oldsmar</span><span>Gulfport</span><span>Belleair</span><span>Palm Harbor</span></div>
+        <div class="addr"><b>Main location</b>13217 Automobile Blvd, Clearwater, FL 33762</div>
+        <div class="addr"><b>Also at</b>1551 S Missouri Ave, Clearwater, FL 33756</div>
+      </div>
+      <div>
+        <div class="map"><iframe title="Map of Kotakis Towing &amp; Recovery, 13217 Automobile Blvd, Clearwater" src="https://www.google.com/maps?q=Kotakis+Towing+%26+Recovery,+13217+Automobile+Blvd,+Clearwater,+FL+33762&amp;z=13&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <a class="mlink" href="https://www.google.com/maps/search/?api=1&amp;query=Kotakis+Towing+%26+Recovery,+13217+Automobile+Blvd,+Clearwater,+FL+33762" target="_blank" rel="noopener">Open in Google Maps →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="q" id="request">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Request service</p>
+        <h2>Tell us what you need</h2>
+        <p class="sub">Fill this in and tap send. It opens a text or email to Kotakis Towing with your details written out, for a tow now or impound service for your property.</p>
+        <p style="margin:0;font-weight:700">Emergency? Call 24/7:</p>
+        <a class="bigph" href="tel:+17274471952">(727) 447-1952</a>
+        <p class="fine"><a href="mailto:kotakistowing1@gmail.com">kotakistowing1@gmail.com</a></p>
+      </div>
+      <form class="card" id="quoteForm" novalidate>
+        <div class="row">
+          <div class="f"><label for="k-name">Name</label><input id="k-name" name="name" autocomplete="name" required></div>
+          <div class="f"><label for="k-phone">Phone</label><input id="k-phone" name="phone" type="tel" autocomplete="tel" required></div>
+        </div>
+        <div class="f"><label for="k-type">I need</label>
+          <select id="k-type" name="type"><option>A tow</option><option>Roadside help (tire, battery, lockout, fuel)</option><option>Winch out / recovery</option><option>Long distance or special vehicle towing</option><option>Junk car removal</option><option>Private property impound for my lot</option><option>Property management towing</option></select>
+        </div>
+        <div class="f"><label for="k-where">Location or property address</label><input id="k-where" name="where" placeholder="Address, cross streets or landmark" required></div>
+        <div class="f"><label for="k-notes">Details</label><textarea id="k-notes" name="notes" placeholder="Vehicle, where it's going, or what your property needs"></textarea></div>
+        <div class="send"><button type="button" class="btn btn-o" id="sendText">Send by text</button><button type="button" class="btn btn-n" id="sendEmail">Send by email</button></div>
+        <p class="fine">Nothing is sent until you press send in your messages or email app.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><div class="brand" style="margin-bottom:12px"><span class="mark" aria-hidden="true" style="color:#fff">K</span><span class="bn" style="color:#fff">Kotakis Towing<small>&amp; Recovery &middot; Clearwater</small></span></div><p>24/7 towing, roadside assistance, recovery and private property impound across Pinellas County.</p></div>
+    <div><h4>Contact</h4><p><a href="tel:+17274471952">(727) 447-1952</a></p><p><a href="mailto:kotakistowing1@gmail.com">kotakistowing1@gmail.com</a></p><p>Open 24 hours, Monday&ndash;Sunday</p></div>
+    <div><h4>Locations</h4><p>13217 Automobile Blvd, Clearwater, FL 33762</p><p>1551 S Missouri Ave, Clearwater, FL 33756</p></div>
+    <p class="credit">Design preview by Rojas &amp; Shibly Webs. Not the live Kotakis Towing &amp; Recovery website.</p>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Quick contact">
+  <a class="c" href="tel:+17274471952"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z" fill="currentColor"/></svg>Call</a>
+  <a class="t" href="sms:+17274471952?&amp;body=Hi%20Kotakis%20Towing%2C%20I%20need%20help.%20My%20location%3A%20"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Text</a>
+</nav>
+
+<script>
+(function(){
+  var form=document.getElementById('quoteForm');
+  function v(n){var el=form.elements[n];return el&&el.value?el.value.trim():'';}
+  function msg(){var l=['Hi Kotakis Towing,','Name: '+v('name'),'Phone: '+v('phone'),'Need: '+v('type'),'Location: '+v('where')];if(v('notes'))l.push('Details: '+v('notes'));return l.join('\n');}
+  function ok(){var req=['name','phone','where'];for(var i=0;i<req.length;i++){var el=form.elements[req[i]];if(!el.value.trim()){el.setCustomValidity('Please fill this in');el.reportValidity();el.setCustomValidity('');el.focus();return false;}}return true;}
+  document.getElementById('sendText').addEventListener('click',function(){if(!ok())return;location.href='sms:+17274471952?&body='+encodeURIComponent(msg());});
+  document.getElementById('sendEmail').addEventListener('click',function(){if(!ok())return;location.href='mailto:kotakistowing1@gmail.com?subject='+encodeURIComponent('Service request from website')+'&body='+encodeURIComponent(msg());});
+})();
+</script>
+</body>
+</html>
