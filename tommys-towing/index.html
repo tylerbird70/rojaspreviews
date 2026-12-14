@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tommys Towing | 24/7 Towing in Tampa (Design Preview)</title>
+<meta name="description" content="Design preview of a new website for Tommys Towing, 24/7 towing and roadside assistance in Tampa, FL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#111111; --coal:#1b1b1b; --steel:#2a2a2a; --red:#e5322d; --red-dark:#b8221e;
+    --cream:#f5efe6; --paper:#fbf8f3; --mute:#9a958e; --line:rgba(255,255,255,.12);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Barlow",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;font-size:17px;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+  .display{font-family:"Anton",Impact,"Arial Narrow",sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:.95}
+  .preview-banner{background:#fff3c4;color:#3a2f00;font-size:14px;text-align:center;padding:8px 14px;font-weight:600}
+  /* nav */
+  .nav{position:sticky;top:0;z-index:40;background:var(--ink);color:#fff;border-bottom:4px solid var(--red)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .brand-mark{width:40px;height:40px;border-radius:8px;background:var(--red);display:grid;place-items:center;font-family:"Anton",sans-serif;font-size:24px;color:#fff}
+  .brand-name{font-family:"Anton",sans-serif;font-size:24px;letter-spacing:.03em;text-transform:uppercase}
+  .nav-links{display:flex;gap:26px;font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+  .nav-links a{text-decoration:none;opacity:.85}
+  .nav-links a:hover{opacity:1;color:#ffb3b0}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:10px;padding:14px 22px;font-weight:700;text-decoration:none;font-size:17px;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s ease,background .15s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:var(--red-dark)}
+  .btn-ghost{border-color:#fff;color:#fff;background:transparent}
+  .btn-ghost:hover{background:#fff;color:var(--ink)}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{background:#000}
+  .call-big{font-size:19px;padding:14px 22px;white-space:nowrap}
+  .call-big svg{flex:none}
+  /* hero */
+  .hero{background:radial-gradient(120% 90% at 85% 10%,#3a1514 0%,var(--ink) 55%);color:#fff;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:repeating-linear-gradient(135deg,var(--red) 0 22px,var(--ink) 22px 44px)}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:64px 0 88px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(229,50,45,.16);color:#ffb3b0;border:1px solid rgba(229,50,45,.45);padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+  .dot{width:8px;height:8px;border-radius:50%;background:#3ddc6b;box-shadow:0 0 0 4px rgba(61,220,107,.2)}
+  .hero h1{font-size:clamp(46px,7vw,92px);margin:18px 0 16px}
+  .hero h1 em{font-style:normal;color:var(--red)}
+  .hero p.lead{font-size:20px;color:#e4dfd8;max-width:34em;margin:0 0 28px}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-photo{position:relative}
+  .hero-photo .frame{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45);aspect-ratio:4/3;background:#222}
+  .hero-photo .frame img{width:100%;height:100%;object-fit:cover}
+  .hero-photo::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:3px solid var(--red);border-radius:18px}
+  .tag-24{position:absolute;left:-14px;bottom:22px;background:#fff;color:var(--ink);padding:12px 16px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+  .tag-24 b{display:block;font-family:"Anton",sans-serif;font-size:30px;line-height:1;color:var(--red)}
+  .tag-24 span{font-weight:600;font-size:14px}
+  /* ticker */
+  .ticker{background:var(--red);color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:15px}
+  .ticker .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;padding:14px 0}
+  .ticker span::before{content:"■";margin-right:10px;font-size:10px;vertical-align:2px;opacity:.7}
+  /* sections */
+  section{padding:88px 0}
+  .kicker{color:var(--red);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:14px;margin:0 0 10px}
+  h2.display{font-size:clamp(36px,5vw,60px);margin:0 0 18px}
+  .intro{max-width:40em;color:#4b4741;margin:0 0 40px;font-size:18px}
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .svc{background:#fff;border:1px solid #e7e0d5;border-radius:16px;padding:30px 26px 28px;position:relative;overflow:hidden}
+  .svc .num{font-family:"Anton",sans-serif;font-size:64px;line-height:1;color:#f1e5e3;position:absolute;right:18px;top:12px}
+  .svc .icon{width:52px;height:52px;border-radius:12px;background:var(--ink);display:grid;place-items:center;margin-bottom:18px}
+  .svc h3{font-size:23px;margin:0 0 10px;font-weight:700}
+  .svc p{margin:0;color:#4b4741}
+  .svc .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .svc .chips span{font-size:13px;font-weight:600;background:var(--cream);padding:4px 10px;border-radius:999px}
+  /* why */
+  .why{background:var(--ink);color:#fff}
+  .why .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+  .why h2{color:#fff}
+  .why .intro{color:#cfc9c1}
+  .why-list{display:grid;gap:14px}
+  .why-item{display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--coal)}
+  .why-item .chk{flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+  .why-item h3{margin:0 0 4px;font-size:19px}
+  .why-item p{margin:0;color:#cfc9c1;font-size:16px}
+  /* reviews */
+  .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .review{background:#fff;border-radius:16px;padding:28px;border-top:6px solid var(--red);box-shadow:0 10px 30px rgba(17,17,17,.06);display:flex;flex-direction:column}
+  .review .stars{color:var(--red);letter-spacing:3px;font-size:18px;margin-bottom:10px}
+  .review blockquote{margin:0 0 18px;font-size:17px;color:#2b2824;flex:1}
+  .review cite{font-style:normal;font-weight:700}
+  /* area */
+  .area{background:var(--cream)}
+  .area .wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  .signs{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 28px}
+  .sign{background:#14532d;color:#fff;font-weight:700;padding:8px 14px;border-radius:6px;border:2px solid #fff;box-shadow:0 0 0 2px #14532d;font-size:15px}
+  .yards{display:grid;gap:12px}
+  .yard{background:#fff;border-radius:12px;padding:16px 18px;border-left:5px solid var(--red)}
+  .yard b{display:block}
+  .map{border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.12);background:#ddd;aspect-ratio:4/3.4}
+  .map iframe{width:100%;height:100%;border:0;display:block}
+  .map-link{display:inline-flex;margin-top:14px;font-weight:700;color:var(--red-dark)}
+  /* quote */
+  .quote .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start}
+  .quote-card{background:#fff;border-radius:18px;padding:30px;box-shadow:0 20px 50px rgba(17,17,17,.08);border:1px solid #eee5d9}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+  .field{margin-bottom:16px}
+  input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:2px solid #e3dbcf;border-radius:10px;background:#fffdf9;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px rgba(229,50,45,.15)}
+  textarea{min-height:96px;resize:vertical}
+  .send{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+  .fine{font-size:14px;color:#6b665f;margin-top:12px}
+  .big-phone{display:block;font-family:"Anton",sans-serif;font-size:clamp(38px,5vw,56px);color:var(--red);text-decoration:none;line-height:1;margin:14px 0 6px}
+  /* footer */
+  footer{background:#0b0b0b;color:#cfc9c1;padding:56px 0 110px;font-size:15px}
+  footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:36px}
+  footer h4{color:#fff;margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.1em}
+  footer a{color:#fff}
+  footer p{margin:0 0 6px}
+  .credit{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:var(--mute);font-size:13px}
+  /* mobile bar */
+  .mbar{display:none}
+  @media (max-width:980px){
+    .hero .wrap,.why .wrap,.area .wrap,.quote .wrap{grid-template-columns:1fr}
+    .services-grid,.reviews-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+    footer .wrap{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    section{padding:64px 0}
+    .wrap{width:calc(100% - 32px)}
+    .brand-name{font-size:19px}
+    .brand-mark{width:34px;height:34px;font-size:20px}
+    .call-big{font-size:16px;padding:11px 14px}
+    .call-big .num-txt{display:none}
+    .hero .wrap{padding:40px 0 70px;gap:36px}
+    .hero p.lead{font-size:18px}
+    .hero-ctas .btn{flex:1 1 100%}
+    .hero-photo::before{inset:12px -8px -12px 12px}
+    .tag-24{left:8px;bottom:12px}
+    .row{grid-template-columns:1fr}
+    .quote-card{padding:22px}
+    .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
+    .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px 10px;font-weight:700;font-size:17px;text-decoration:none;color:#fff}
+    .mbar .m-call{background:var(--red)}
+    .mbar .m-text{background:var(--ink)}
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-banner">Design preview by Rojas &amp; Shibly Webs for Tommys Towing. This is not the live site.</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Tommys Towing home">
+      <span class="brand-mark" aria-hidden="true">T</span>
+      <span class="brand-name">Tommys Towing</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#why">Why Tommys</a>
+      <a href="#area">Service Area</a>
+      <a href="#quote">Request a Tow</a>
+    </nav>
+    <a class="btn btn-red call-big" href="tel:+18132367115" aria-label="Call Tommys Towing at (813) 236-7115">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z" fill="currentColor"/></svg>
+      <span>Call<span class="num-txt"> (813) 236-7115</span></span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Open 24/7 in Tampa</span>
+        <h1 class="display">Broke down in Tampa? <em>Call Tommys.</em></h1>
+        <p class="lead">Licensed and insured towing experts for roadside assistance, emergency towing and recovery, and private property towing, day or night, across Hillsborough County.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-red" href="tel:+18132367115">Call (813) 236-7115</a>
+          <a class="btn btn-ghost" href="sms:+18132367115?&amp;body=Hi%20Tommys%20Towing%2C%20I%20need%20help%20with%20a%20tow.%20I%27m%20at%3A%20">Text us</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <div class="frame">
+          <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3NCWjGaySsRAwjEEIzAezyRJrWf/hf_20261212_033031_2871f7ed-2f78-4ab9-a48c-5d4aac1f6fec.png" alt="Tow truck at work" width="1200" height="900" onerror="this.style.display='none'">
+        </div>
+        <div class="tag-24"><b>24/7</b><span>Towing &amp; roadside help</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" role="note">
+    <div class="wrap">
+      <span>Open 24/7</span><span>Licensed &amp; insured</span><span>Private &amp; commercial towing</span><span>Impound services</span>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <p class="kicker">What we do</p>
+      <h2 class="display">Towing &amp; roadside services</h2>
+      <p class="intro">From a dead battery on Nebraska Ave to a parking problem at your property, Tommys Towing handles it.</p>
+      <div class="services-grid">
+        <article class="svc">
+          <span class="num" aria-hidden="true">01</span>
+          <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <h3>Roadside Assistance</h3>
+          <p>Jumpstarts, tire changes, lockouts and fuel delivery, available 24/7 in Sulphur Springs, Riverside Heights, Downtown Tampa and surrounding areas.</p>
+          <div class="chips"><span>Jumpstarts</span><span>Tire changes</span><span>Lockouts</span><span>Fuel delivery</span></div>
+        </article>
+        <article class="svc">
+          <span class="num" aria-hidden="true">02</span>
+          <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div>
+          <h3>Private Property Towing &amp; Impound</h3>
+          <p>Partnering with property managers in Forest Hills, Ybor City and nearby communities to keep parking compliant.</p>
+          <div class="chips"><span>Property managers</span><span>Parking compliance</span><span>Impound</span></div>
+        </article>
+        <article class="svc">
+          <span class="num" aria-hidden="true">03</span>
+          <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+          <h3>Emergency Towing &amp; Recovery</h3>
+          <p>Immediate response for accidents and breakdowns in East Tampa, University Square and nearby neighborhoods.</p>
+          <div class="chips"><span>Accidents</span><span>Breakdowns</span><span>Recovery</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" id="why">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Why Tommys</p>
+        <h2 class="display">Tampa towing, any hour</h2>
+        <p class="intro">Two Tampa yards, one number to call. Here's what you get when you call Tommys Towing.</p>
+        <a class="btn btn-red" href="tel:+18132367115">Call (813) 236-7115</a>
+      </div>
+      <div class="why-list">
+        <div class="why-item"><span class="chk" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="m5 12 5 5L20 7"/></svg></span><div><h3>24/7 service</h3><p>Roadside assistance, private property towing and impound services around the clock.</p></div></div>
+        <div class="why-item"><span class="chk" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="m5 12 5 5L20 7"/></svg></span><div><h3>Licensed and insured</h3><p>Licensed and insured towing experts handling your vehicle.</p></div></div>
+        <div class="why-item"><span class="chk" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="m5 12 5 5L20 7"/></svg></span><div><h3>Rapid local response</h3><p>Rapid response across Sulphur Springs, Riverside Heights, Downtown Tampa and more.</p></div></div>
+        <div class="why-item"><span class="chk" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="m5 12 5 5L20 7"/></svg></span><div><h3>Private and commercial</h3><p>Comprehensive towing solutions for drivers, businesses and property managers.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <p class="kicker">What customers say</p>
+      <h2 class="display">Real Tampa drivers</h2>
+      <div class="reviews-grid">
+        <figure class="review">
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <blockquote>"I broke down near Seminole Heights and called Tommys Towing on a recommendation. They showed up in less than 20 minutes and handled everything like pros. The driver was friendly and even gave me a ride to the shop."</blockquote>
+          <figcaption><cite>Rachel D., Tampa FL</cite></figcaption>
+        </figure>
+        <figure class="review">
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <blockquote>"My car stalled on Nebraska Ave in the middle of the night, and I was honestly nervous. I called Tommys Towing and they were there within half an hour. The guy was super reassuring and made me feel safe."</blockquote>
+          <figcaption><cite>James T., Sulphur Springs</cite></figcaption>
+        </figure>
+        <figure class="review">
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <blockquote>"I accidentally parked in a reserved spot at an apartment I was visiting and was about to get towed. I called Tommys Towing and they actually worked with me to move my car and avoid the fee. That kind of honesty and fairness is rare."</blockquote>
+          <figcaption><cite>Luis M., Temple Terrace</cite></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="area" id="area">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Service area</p>
+        <h2 class="display">Serving Hillsborough County</h2>
+        <p class="intro" style="margin-bottom:18px">Neighborhoods we cover around our Tampa yards:</p>
+        <div class="signs">
+          <span class="sign">Seminole Heights</span><span class="sign">Sulphur Springs</span><span class="sign">Tampa Heights</span><span class="sign">Forest Hills</span><span class="sign">Ybor City</span><span class="sign">East Tampa</span><span class="sign">Downtown Tampa</span><span class="sign">Riverside Heights</span><span class="sign">University Square</span><span class="sign">Lowry Park</span>
+        </div>
+        <div class="yards">
+          <div class="yard"><b>Nebraska Ave yard</b>7808 N Nebraska Ave, Tampa, FL 33604</div>
+          <div class="yard"><b>Hubert Ave yard</b>5024 N Hubert Ave, Tampa, FL 33614</div>
+        </div>
+      </div>
+      <div>
+        <div class="map">
+          <iframe title="Map of Tommys Towing, 7808 N Nebraska Ave, Tampa" src="https://www.google.com/maps?q=Tommys+Towing,+7808+N+Nebraska+Ave,+Tampa,+FL+33604&amp;z=13&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Tommys+Towing,+7808+N+Nebraska+Ave,+Tampa,+FL+33604" target="_blank" rel="noopener">Open in Google Maps →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote" id="quote">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Request a tow</p>
+        <h2 class="display">Tell us where you are</h2>
+        <p class="intro">Fill this in and tap send. It opens a text or email to Tommys Towing with your details already written, so you don't have to type it all out on the side of the road.</p>
+        <p style="margin:0;font-weight:700">Faster in an emergency? Call now:</p>
+        <a class="big-phone" href="tel:+18132367115">(813) 236-7115</a>
+        <p class="fine">Open 24/7 &middot; <a href="mailto:Tommystowingnebraska@gmail.com">Tommystowingnebraska@gmail.com</a></p>
+      </div>
+      <form class="quote-card" id="quoteForm" novalidate>
+        <div class="row">
+          <div class="field"><label for="q-name">Your name</label><input id="q-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="q-phone">Your phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" required></div>
+        </div>
+        <div class="field"><label for="q-need">What do you need?</label>
+          <select id="q-need" name="need">
+            <option>Tow (breakdown)</option>
+            <option>Tow (accident)</option>
+            <option>Jumpstart</option>
+            <option>Tire change</option>
+            <option>Lockout</option>
+            <option>Fuel delivery</option>
+            <option>Private property towing / impound</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field"><label for="q-where">Where is the vehicle?</label><input id="q-where" name="where" placeholder="Street, cross street or landmark" required></div>
+        <div class="row">
+          <div class="field"><label for="q-to">Tow it to (optional)</label><input id="q-to" name="to" placeholder="Shop or address"></div>
+          <div class="field"><label for="q-car">Vehicle</label><input id="q-car" name="car" placeholder="Year, make, model"></div>
+        </div>
+        <div class="field"><label for="q-notes">Anything else?</label><textarea id="q-notes" name="notes" placeholder="AWD, low clearance, keys available, etc."></textarea></div>
+        <div class="send">
+          <button type="button" class="btn btn-red" id="sendText">Send by text</button>
+          <button type="button" class="btn btn-dark" id="sendEmail">Send by email</button>
+        </div>
+        <p class="fine">Nothing is sent until you press send in your messages or email app.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="brand" style="margin-bottom:14px"><span class="brand-mark" aria-hidden="true">T</span><span class="brand-name" style="color:#fff">Tommys Towing</span></div>
+      <p>24/7 towing, roadside assistance, private property towing and impound services in Tampa.</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p><a href="tel:+18132367115">(813) 236-7115</a></p>
+      <p><a href="mailto:Tommystowingnebraska@gmail.com">Tommystowingnebraska@gmail.com</a></p>
+      <p>Hours: 24/7</p>
+    </div>
+    <div>
+      <h4>Yards</h4>
+      <p>7808 N Nebraska Ave, Tampa, FL 33604</p>
+      <p>5024 N Hubert Ave, Tampa, FL 33614</p>
+    </div>
+    <p class="credit">Design preview by Rojas &amp; Shibly Webs. Not the live Tommys Towing website.</p>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Quick contact">
+  <a class="m-call" href="tel:+18132367115">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z" fill="currentColor"/></svg>Call</a>
+  <a class="m-text" href="sms:+18132367115?&amp;body=Hi%20Tommys%20Towing%2C%20I%20need%20help%20with%20a%20tow.%20I%27m%20at%3A%20">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Text</a>
+</nav>
+
+<script>
+(function(){
+  var form=document.getElementById('quoteForm');
+  function val(n){var el=form.elements[n];return el&&el.value?el.value.trim():'';}
+  function message(){
+    var lines=['Hi Tommys Towing, I need help.',
+      'Name: '+val('name'),
+      'Phone: '+val('phone'),
+      'Need: '+val('need'),
+      'Vehicle location: '+val('where')];
+    if(val('to')) lines.push('Tow to: '+val('to'));
+    if(val('car')) lines.push('Vehicle: '+val('car'));
+    if(val('notes')) lines.push('Notes: '+val('notes'));
+    return lines.join('\n');
+  }
+  function ok(){
+    var req=['name','phone','where'];
+    for(var i=0;i<req.length;i++){var el=form.elements[req[i]];if(!el.value.trim()){el.focus();el.reportValidity&&el.setCustomValidity('Please fill this in');el.reportValidity&&el.reportValidity();el.setCustomValidity('');return false;}}
+    return true;
+  }
+  document.getElementById('sendText').addEventListener('click',function(){
+    if(!ok())return;
+    window.location.href='sms:+18132367115?&body='+encodeURIComponent(message());
+  });
+  document.getElementById('sendEmail').addEventListener('click',function(){
+    if(!ok())return;
+    window.location.href='mailto:Tommystowingnebraska@gmail.com?subject='+encodeURIComponent('Tow request from website')+'&body='+encodeURIComponent(message());
+  });
+})();
+</script>
+</body>
+</html>
